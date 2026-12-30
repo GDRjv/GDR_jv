@@ -1,0 +1,122 @@
+/* « Deviner la ville » : ce qui s'ajoute à style.css, commun aux deux jeux */
+
+/* ---------- CHOIX DU MODE : des bandes, comme les panneaux de direction ---------- */
+.bande { flex-direction: row; align-items: center; gap: 18px; }
+.bande > img { flex: none; width: 84px; height: 84px; object-fit: contain; }
+.bande .texte { flex: 1; }
+.bande b { display: block; font-weight: 800; font-size: 24px; line-height: 30px; text-transform: uppercase; }
+.bande .total { display: block; width: fit-content; margin: 8px 0 0; color: var(--encre); }
+.bande .regles { flex: none; width: 214px; }
+.bande.autoroute { background-color: var(--bleu); color: var(--blanc); }
+.bande.nationale { background-color: var(--vert); color: var(--blanc); }
+.bande.autoroute, .bande.nationale { border-color: var(--blanc); }
+.bande.nationale > img { background: var(--bleu); border: 3px solid var(--blanc); padding: 10px; }
+.mode.perso .regles { flex: none; width: 214px; }   /* aligné sur les bandes du dessus */
+.bande.autoroute:hover, .bande.autoroute:focus-visible { background-color: #0059ab; }
+.bande.nationale:hover, .bande.nationale:focus-visible { background-color: #106430; }
+
+/* choix à cocher : losange « route prioritaire », barré quand le choix est retiré */
+.choix { position: relative; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.choix input { position: absolute; opacity: 0; width: 64px; height: 64px; margin: 0; cursor: pointer; }
+.choix i { flex: none; width: 64px; height: 64px; background: url("images/losange-fin.svg") center/contain no-repeat; }
+.choix input:checked + i { background-image: url("images/losange.svg"); }
+.choix > span { flex: 1; align-self: stretch; padding: 10px 14px; background: #eee; border: var(--trait) solid var(--encre); color: var(--poteau); font-size: 14px; line-height: 18px; transition: background-color .15s; }
+.choix b { display: block; font-weight: 800; font-size: 18px; line-height: 23px; text-transform: uppercase; }
+.choix input:checked ~ span { background: var(--blanc); color: var(--encre); }
+.choix:hover > span, .choix input:focus-visible ~ span { background: var(--jaune-survol); }
+.choix input:focus-visible ~ span { outline: 2px solid var(--gris); outline-offset: -3px; }
+/* « Lancer le devinage » : un panneau de route nationale, plus urbain que celui des communes */
+.lancer.urbain { align-items: center; justify-content: flex-start; gap: 20px; padding: 10px 24px 10px 10px; background-color: var(--vert); border-color: var(--blanc); color: var(--blanc); transition: background-color .15s; }
+.lancer.urbain:hover, .lancer.urbain:focus-visible { background-color: #106430; }
+.lancer.urbain img { flex: none; width: 76px; height: 76px; padding: 10px; background: var(--bleu); border: 3px solid var(--blanc); }
+.lancer.urbain span { padding: 0; font: 800 24px/30px "Fustat", system-ui, sans-serif; text-transform: uppercase; -webkit-text-stroke: 0; }
+#placesVilles { grid-column: 1 / -1; justify-self: center; text-align: center; background: var(--blanc); padding: 2px 12px; }
+#placesVilles:empty { display: none; }
+
+/* ---------- ÉCRAN DE JEU ---------- */
+#jeu { --reponse: 196px; }
+#map { height: calc(100vh - 262px - var(--reponse)); min-height: 330px; cursor: default; }
+#nomMode { flex: 1; text-align: center; }
+.bloc.nom { font-size: 18px; line-height: 23px; }
+
+#blocReponse { height: var(--reponse); padding: 14px 20px; display: grid; align-items: center; justify-items: center; }
+#blocReponse > * { width: 100%; }
+#blocReponse .plaque { font-size: 20px; line-height: 24px; min-height: 62px; }
+
+/* réponse écrite dans le panneau d'entrée de ville */
+#inputZone { display: grid; grid-template-columns: 1fr minmax(260px, 420px) 1fr; align-items: center; gap: 20px; }
+#inputZone .plaque { padding: 0; }
+#inputZone .plaque:focus-within { background: var(--jaune-survol); }
+#answer { width: 100%; height: 50px; padding: 0 12px; border: 0; outline: none; background: none; text-align: center; font: inherit; color: inherit; }
+#answer::placeholder { color: var(--poteau); font-weight: 600; text-transform: none; }
+#numeroEssai { justify-self: end; display: flex; align-items: center; gap: 10px; padding: 4px 14px; background: var(--blanc); border: var(--trait-fin) solid var(--encre); border-radius: var(--rayon-petit); font-weight: 800; }
+#numeroEssai img { width: 36px; }
+#inputZone .bouton { justify-self: start; }
+#inputZone.rate .plaque { animation: rate .35s; }
+@keyframes rate { 25% { transform: translateX(-9px); } 50% { transform: translateX(8px); } 75% { transform: translateX(-5px); } }
+
+/* QCM : quatre panneaux d'agglomération */
+#qcmOptions { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; max-width: 860px; }
+#qcmOptions .plaque { width: 100%; margin: 0; padding: 2px 10px; font-family: inherit; cursor: pointer; }
+#qcmOptions .plaque:hover:enabled, #qcmOptions .plaque:focus-visible { background: var(--jaune-survol); }
+#qcmOptions .plaque:focus-visible { outline: 2px solid var(--gris); outline-offset: -4px; }
+/* mauvaise réponse : le panneau de sortie de ville, la barre derrière le nom */
+#blocReponse .barre, .barre { border-color: var(--encre); color: var(--encre); cursor: default; position: relative; isolation: isolate; }
+.barre::before { content: ""; position: absolute; z-index: -1; inset: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100L100 0' stroke='%23ec221f' stroke-width='5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center/100% 100% no-repeat; }
+
+/* la réponse */
+#finVille { display: grid; grid-template-columns: minmax(200px, 1.1fr) 1.2fr auto; align-items: center; gap: 28px; }
+#finVille .agglo { width: 100%; }
+#finVille .plaque { width: 100%; }
+#finVille p b { display: block; font-weight: 800; font-size: 20px; line-height: 26px; }
+#finVerdict { color: var(--blanc); text-transform: uppercase; }
+#finVerdict.exact { background: var(--vert); }
+#finVerdict.enfait { background: var(--rouge-texte); }
+#btnSuivant { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px 8px; border: 0; background-color: transparent; font-weight: 800; font-size: 14px; line-height: 18px; }
+#btnSuivant img { width: 76px; height: 76px; }
+#btnSuivant > span { background: var(--blanc); border: var(--trait-fin) solid var(--encre); border-radius: var(--rayon-petit); padding: 2px 10px; }
+#resteSuivant { font-variant-numeric: tabular-nums; }
+/* sélectionné d'avance pour que la touche Entrée passe à la suite : pas de contour */
+#btnSuivant:focus-visible { outline: none; }
+#btnSuivant:hover { background-color: var(--jaune-survol); }
+
+/* petits écrans d'ordinateur : tout sur une ligne, pour garder une grande photo */
+@media (max-height: 880px) and (min-width: 941px) {
+  #jeu { --reponse: 112px; }
+  #qcmOptions { grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: none; }
+  #qcmOptions .plaque { font-size: 16px; line-height: 19px; padding: 2px 6px; }
+  #blocReponse { padding: 6px 20px; }
+  #btnSuivant { flex-direction: row; }
+  #btnSuivant img { width: 60px; height: 60px; }
+}
+
+/* colonne de droite */
+#erreurs { flex: none; margin: 10px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; min-height: 30px; }
+#erreurs .plaque { width: 100%; min-height: 40px; border-width: 4px; font-size: 15px; line-height: 18px; padding: 2px 10px; box-shadow: none; }
+@media (max-height: 880px) and (min-width: 941px) {
+  #erreurs { gap: 5px; }
+  #erreurs .plaque { min-height: 30px; border-width: 3px; font-size: 14px; }
+}
+.indice.pause { grid-column: 1 / 3; display: flex; align-items: center; gap: 12px; }
+.indice.pause img { width: 40px; }
+#btnAbandon { margin-top: 12px; }
+
+#pause .cadre > img, #refus .cadre > img { width: 96px; height: 90px; object-fit: contain; }
+#pause .cadre > div, #refus .cadre > div { display: grid; gap: 10px; }
+#pause .bouton, #refus .bouton { justify-self: start; margin-top: 4px; min-width: 140px; }
+.en-pause #map, .en-pause #blocReponse > *, .annonce #blocReponse > * { visibility: hidden; }
+
+/* ---------- 1 000 POINTS ! le panneau traverse l'écran ---------- */
+#millePoints { position: fixed; z-index: 1900; left: calc(50vw - 150px); top: calc(50vh - 190px); width: 300px; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+#millePoints img { width: 280px; }
+#millePoints b { width: 300px; padding: 10px 0; text-align: center; background: var(--jaune); border: var(--trait) solid var(--encre); border-radius: 14px; font-weight: 800; font-size: 32px; line-height: 40px; text-transform: uppercase; }
+
+/* ---------- TABLETTES ET PETITES FENÊTRES ---------- */
+@media (max-width: 940px) {
+  #map { height: 46vh; min-height: 260px; }
+  #blocReponse { height: auto; min-height: 120px; }
+  #inputZone { grid-template-columns: 1fr auto; }
+  #inputZone .plaque { grid-column: 1 / 3; grid-row: 1; }
+  #numeroEssai { justify-self: start; }
+  #bilan { width: auto; }
+}

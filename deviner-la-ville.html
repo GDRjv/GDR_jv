@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Deviner la ville - Le Devineur Retrouveur</title>
+  <meta name="description" content="Devinez les villes de France sur la photo aérienne.">
+
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">   <!-- commun aux deux jeux -->
+  <link rel="stylesheet" href="villes.css">  <!-- ce jeu seulement -->
+  <link rel="stylesheet" href="mobile.css">  <!-- la version téléphone -->
+</head>
+
+<body>
+
+<!-- les panneaux qui passent entre deux écrans (voir commun.js) -->
+<div id="transition" aria-hidden="true" hidden>
+  <svg id="panneauLe" viewBox="0 0 50 28"><rect x="2" y="2" width="46" height="24" rx="6" fill="#fc0" stroke="#000" stroke-width="3"/><text x="25" y="20" text-anchor="middle" font-size="16">LE</text></svg>
+  <svg id="panneauDroite" viewBox="18 18 286 56"><path d="M24.0 32.0Q24 24 32.0 24.0L259.0 24.0Q268 24 275.3 29.3L292.4 41.9Q298 46.0 292.4 50.1L275.3 62.7Q268 68 259.0 68.0L32.0 68.0Q24 68 24.0 60.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 33.0Q28 28 33.0 28.0L254.0 28.0Q261 28 266.6 32.2L281.0 43.0Q285 46.0 281.0 49.0L266.6 59.8Q261 64 254.0 64.0L33.0 64.0Q28 64 28.0 59.0Z" fill="var(--blanc)"/><text x="40" y="54" text-anchor="start" font-size="23">DEVINEUR</text></svg>
+  <svg id="panneauGauche" viewBox="0 70 286 56"><path d="M280.0 84.0Q280 76 272.0 76.0L45.0 76.0Q36 76 28.7 81.3L11.6 93.9Q6 98.0 11.6 102.1L28.7 114.7Q36 120 45.0 120.0L272.0 120.0Q280 120 280.0 112.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 85.0Q276 80 271.0 80.0L50.0 80.0Q43 80 37.4 84.2L23.0 95.0Q19 98.0 23.0 101.0L37.4 111.8Q43 116 50.0 116.0L271.0 116.0Q276 116 276.0 111.0Z" fill="var(--blanc)"/><text x="264" y="106" text-anchor="end" font-size="23">RETROUVEUR</text></svg>
+</div>
+<script>try { if (sessionStorage.getItem("transition")) { sessionStorage.removeItem("transition"); document.getElementById("transition").hidden = false; } } catch (e) {}</script>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="tete">
+  <a class="agglo" href="index.html#modes" data-page><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Retrouver la<br>commune</span></a>
+  <a class="logo" href="index.html" data-page aria-label="Le Devineur Retrouveur, retour à la commune du jour">
+    <svg width="214" height="103" viewBox="0 0 304 146" aria-hidden="true"><g font-family="Fustat" font-weight="800" fill="var(--encre)"><path d="M145 14h14v132h-14z" fill="var(--poteau)"/><rect x="129" y="2" width="46" height="24" rx="6" fill="var(--jaune)" stroke="var(--encre)" stroke-width="3"/><text x="152" y="20" text-anchor="middle" font-size="16">LE</text><path d="M24.0 42.0Q24 34 32.0 34.0L259.0 34.0Q268 34 275.3 39.3L292.4 51.9Q298 56.0 292.4 60.1L275.3 72.7Q268 78 259.0 78.0L32.0 78.0Q24 78 24.0 70.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 43.0Q28 38 33.0 38.0L254.0 38.0Q261 38 266.6 42.2L281.0 53.0Q285 56.0 281.0 59.0L266.6 69.8Q261 74 254.0 74.0L33.0 74.0Q28 74 28.0 69.0Z" fill="var(--blanc)"/><path d="M280.0 94.0Q280 86 272.0 86.0L45.0 86.0Q36 86 28.7 91.3L11.6 103.9Q6 108.0 11.6 112.1L28.7 124.7Q36 130 45.0 130.0L272.0 130.0Q280 130 280.0 122.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 95.0Q276 90 271.0 90.0L50.0 90.0Q43 90 37.4 94.2L23.0 105.0Q19 108.0 23.0 111.0L37.4 121.8Q43 126 50.0 126.0L271.0 126.0Q276 126 276.0 121.0Z" fill="var(--blanc)"/><text x="40" y="64" text-anchor="start" font-size="23">DEVINEUR</text><text x="264" y="116" text-anchor="end" font-size="23">RETROUVEUR</text></g></svg>
+  </a>
+  <button class="agglo" id="versModes"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Deviner<br>la ville</span></button>
+  <button class="telephone clic" id="btnMenuTelephone" aria-label="Menu" aria-expanded="false" aria-controls="menuTelephone"><i></i><i></i><i></i></button>
+</header>
+<nav id="menuTelephone" class="telephone" hidden></nav>  <!-- rempli par mobile.js -->
+
+<main>
+
+<!-- ===================== CHOIX DU MODE ===================== -->
+<section id="menu">
+  <div class="agglo grand"><span class="panonceau" aria-hidden="true">?</span><h1 class="plaque">Les modes de jeu du<br>devineur de villes</h1></div>
+
+  <!-- les règles de chaque mode sont écrites par villes.js -->
+    <button class="mode clic bande autoroute" data-mode="express">
+      <img src="images/autoroute.svg" alt="">
+      <span class="texte"><b>Express <br>grandes villes</b><span class="total">Difficulté : Réel urbain</span></span>
+      <span class="regles"></span>
+    </button>
+    <button class="mode clic bande nationale" data-mode="pro">
+      <img src="images/voiture.svg" alt="">
+      <span class="texte"><b>Pro des <br>agglos</b><span class="total">Difficulté : Authentiquement régional</span></span>
+      <span class="regles"></span>
+    </button>
+    <button class="mode clic bande etapes" data-mode="etapes">
+      <img src="images/villes-etapes.svg" alt="">
+      <span class="texte"><b>Le tour de France des <br>villes et villages étapes</b><span class="total">Difficulté : France des territoires</span></span>
+      <span class="regles"></span>
+    </button>
+
+  <button class="mode clic perso" id="btnPerso" aria-expanded="false" aria-controls="perso">
+    <img class="bis" src="images/itineraire-bis.svg" alt=""><b>Paramètres personnalisés</b>
+    <span class="regles">Choisissez les<br>paramètres de<br>votre partie</span>
+  </button>
+
+  <div id="perso" hidden>
+    <h2 class="cartouche">Taille des villes</h2>
+    <label class="choix"><input type="checkbox" id="b1" checked><i></i><span><b>Les grandes villes</b>Les agglomérations de 150&nbsp;000 habitants et plus</span></label>
+    <label class="choix"><input type="checkbox" id="a1"><i></i><span><b>Les villes intermédiaires</b>Les agglomérations de 30&nbsp;000 à 150&nbsp;000 habitants</span></label>
+    <label class="choix"><input type="checkbox" id="b2"><i></i><span><b>La banlieue</b>Les communes les plus peuplées dans la proche banlieue des grandes villes</span></label>
+    <label class="choix"><input type="checkbox" id="a2"><i></i><span><b>Les bourgs et petites villes</b>Les agglomérations de moins de 30&nbsp;000 habitants</span></label>
+
+    <h2 class="cartouche">Paramètres de la partie</h2>
+    <label class="choix"><input type="radio" name="mode" value="qcm" checked><i></i><span><b>Mode QCM</b>Quatre villes proposées</span></label>
+    <label class="choix"><input type="radio" name="mode" value="classique"><i></i><span><b>Réponses ouvertes</b>Vous écrivez le nom</span></label>
+    <label class="reglage"><b>Chrono</b>
+      <select id="selectChrono">
+        <option value="0" selected>Sans chrono</option>
+        <option value="10">10 secondes par ville</option>
+        <option value="20">20 secondes par ville</option>
+        <option value="40">40 secondes par ville</option>
+        <option value="60">1 minute par ville</option>
+      </select>
+    </label>
+    <label class="reglage"><b>Région</b>
+      <select id="regionSelect">
+        <option value="" selected>Toute la France</option>
+        <option value="Auvergne-Rhône-Alpes">Auvergne-Rhône-Alpes</option>
+        <option value="Bourgogne-Franche-Comté">Bourgogne-Franche-Comté</option>
+        <option value="Bretagne">Bretagne</option>
+        <option value="Centre-Val de Loire">Centre-Val de Loire</option>
+        <option value="Grand Est">Grand Est</option>
+        <option value="Hauts-de-France">Hauts-de-France</option>
+        <option value="Île-de-France">Île-de-France</option>
+        <option value="Normandie">Normandie</option>
+        <option value="Nouvelle Aquitaine">Nouvelle-Aquitaine</option>
+        <option value="Occitanie">Occitanie</option>
+        <option value="DROM">Outre-Mer</option>
+        <option value="Pays de la Loire">Pays de la Loire</option>
+        <option value="Provence-Alpes-Côte d'Azur">Provence-Alpes-Côte d'Azur et Corse</option>
+      </select>
+    </label>
+    <label class="reglage large"><b>Nb. de villes</b>
+      <select id="nbManches">
+        <option value="5" selected>5 villes</option>
+        <option value="10">10 villes</option>
+        <option value="15">15 villes</option>
+        <option value="20">20 villes</option>
+      </select>
+    </label>
+    <p id="placesVilles" role="status"></p>
+    <button class="lancer urbain" id="btnLancerPerso"><img src="images/voiture.svg" alt=""><span>Lancer le devinage</span></button>
+  </div>
+</section>
+
+<!-- ===================== JEU ===================== -->
+<section id="jeu" hidden>
+
+  <div class="ligne">
+    <div class="agglo titre"><span class="panonceau" id="avancement"></span><h1 class="plaque">Quelle est donc cette ville&nbsp;?</h1></div>
+    <div class="bloc nom"><span id="nomMode"></span></div>
+    <div class="bloc" id="blocChrono" hidden><span class="lecture">Temps restant : </span><span id="chronoTexte"></span></div>
+    <div class="bloc points">
+      <div><span id="score">0</span> <span id="titreScore">points en jeu</span></div>
+      <div class="petit">Total de la partie : <span id="scoreTotal">0</span></div>
+      <div class="telephone" id="essaisTelephone"></div>
+    </div>
+  </div>
+
+  <div class="plateau">
+    <div class="gauche">
+      <div id="zoneCarte">
+        <div id="map"></div>
+
+        <!-- bilan de la partie, après la dernière ville -->
+        <div id="bilan" class="bloc" role="dialog" aria-labelledby="bilanTitre" hidden>
+          <div>
+            <h2 id="bilanTitre">Total des points</h2>
+            <p class="petit" id="bilanMode"></p>
+            <ol id="bilanLignes"></ol>
+            <p class="total">Total : <span id="bilanTotal"></span> points</p>
+          </div>
+          <div>
+            <button id="btnRejouer" class="bouton clic">Rejouer</button>
+            <button id="btnMenu" class="bouton clic">Changer de mode</button>
+            <div id="partageBilan" class="partage"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- la réponse, sous la photo -->
+      <div class="bloc" id="blocReponse">
+        <form id="inputZone" autocomplete="off">
+          <span id="numeroEssai"><img src="images/essai-rate.svg" alt=""><span></span></span>
+          <span class="plaque"><input type="text" id="answer" placeholder="Nom de la ville" aria-label="Nom de la ville" autocapitalize="words" autocorrect="off" spellcheck="false"></span>
+          <button class="bouton clic">Valider</button>
+        </form>
+        <div id="qcmOptions"></div>
+        <div id="finVille" hidden>
+          <div class="agglo"><span class="panonceau" id="finVerdict"></span><span class="plaque" id="finNom"></span></div>
+          <p><b id="finTitre"></b><span id="finDetail"></span></p>
+          <button id="btnSuivant" class="clic"><img src="images/ville-suivante.svg" alt=""><span><span id="texteSuivant"></span> <span id="resteSuivant"></span></span></button>
+        </div>
+      </div>
+    </div>
+
+    <aside class="bloc">
+      <button class="bouton clic telephone fermer" data-panneau="">Fermer</button>
+      <h2>Essais de devinage</h2>
+      <div class="total" id="essais"></div>
+      <ol id="erreurs"></ol>
+      <h2 id="titreIndices">Indices</h2>
+      <div id="indices"></div>
+      <p id="annonces" class="lecture" aria-live="polite"></p>  <!-- lu à voix haute, invisible à l'écran -->
+      <button id="btnAbandon" class="bouton arret clic"><i class="interdit"></i><span>S'arrêter là<small>Aucun point, ville suivante</small></span></button>
+    </aside>
+  </div>
+
+  <!-- sur téléphone : la barre du bas -->
+  <div id="barre" class="telephone">
+    <button class="clic" data-panneau="indices">Indices et zoom</button>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer>
+  <button class="cartouche" data-ouvre="principes">Principes du jeu</button>
+  <button class="cartouche" data-ouvre="sources">Sources et données personnelles</button>
+  <a class="cartouche" id="lienContact" hidden>Nous écrire</a>
+</footer>
+
+<dialog id="principes" class="bloc" aria-labelledby="titrePrincipes">
+  <h2 id="titrePrincipes">Principes du jeu</h2>
+  <p>Une photo aérienne s'affiche : devinez de quelle ville il s'agit, en choisissant parmi quatre noms (QCM) ou en écrivant le nom.</p>
+  <h3>Les points</h3>
+  <p><mark>1 000 points</mark> si vous trouvez tout de suite. En QCM, une erreur coûte 500 points, et vous avez deux essais. En réponse ouverte, vous avez quatre essais : les erreurs coûtent 100, 150 puis 200 points.</p>
+  <h3>Les indices</h3>
+  <p>La région et le département coûtent chacun 20 % de vos points en jeu. Changer de zoom coûte 10 % à chaque nouveau niveau. La pause coûte aussi 10 % : la photo est cachée pendant ce temps.</p>
+  <button class="bouton clic" data-ferme>Fermer</button>
+</dialog>
+
+<dialog id="sources" class="bloc" aria-labelledby="titreSources">
+  <h2 id="titreSources">Sources et données personnelles</h2>
+  <h3>Photo aérienne</h3>
+  <p>Photo aérienne : IGN, BD ORTHO (Licence Ouverte 2.0).</p>
+  <h3>Outils</h3>
+  <p>Carte : <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>. Polices libres : Fustat, Albert Sans, Girassol et Hepta Slab.</p>
+  <h3>Vos données</h3>
+  <p>Ni compte, ni cookie, ni mesure d'audience. Rien n'est enregistré dans ce jeu. Les photos aériennes sont chargées depuis les serveurs de l'IGN, qui reçoivent donc votre adresse IP, comme pour toute image affichée sur le web.</p>
+  <button class="bouton clic" data-ferme>Fermer</button>
+</dialog>
+
+<dialog id="quitter" class="bloc" aria-labelledby="titreQuitter">
+  <h2 id="titreQuitter">Quitter la partie en cours ?</h2>
+  <p>Les points de cette partie seront perdus.</p>
+  <button class="bouton clic" data-ferme>Continuer la partie</button>
+  <button class="bouton clic" id="btnQuitter">Quitter la partie</button>
+</dialog>
+
+<!-- décompte avant une partie avec chrono -->
+<dialog id="annonce" aria-labelledby="annonceTitre">
+  <button class="bouton onglet clic" id="annonceSortie"><img src="images/icone-sortie.svg" alt="">Sortie</button>
+  <div class="cadre">
+    <img src="images/tout-droit.svg" alt="">
+    <div>
+      <h2 id="annonceTitre">Partie lancée dans <span id="annonceReste"></span></h2>
+      <p class="total" id="annonceMode"></p>
+      <p id="annonceRegles"></p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="pause" aria-labelledby="titrePause">
+  <div class="cadre">
+    <img src="images/pause.svg" alt="">
+    <div>
+      <h2 id="titrePause">Partie en pause</h2>
+      <p>Le chrono est arrêté et la photo est cachée.</p>
+      <button class="bouton clic" id="btnReprendre">Reprendre</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- réglages impossibles -->
+<dialog id="refus" aria-labelledby="titreRefus">
+  <div class="cadre">
+    <img src="images/sens-interdit.svg" alt="">
+    <div>
+      <h2 id="titreRefus"></h2>
+      <p id="texteRefus"></p>
+      <button class="bouton clic" data-ferme>OK</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- traverse l'écran quand une ville rapporte 1 000 points -->
+<div id="millePoints" aria-hidden="true" hidden><img src="images/mille-points.svg" alt=""><b>1 000 points</b></div>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="alias.js"></script>
+<script src="commun.js"></script>
+<script src="mobile.js"></script>
+<script src="villes.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,374 @@
+/* Le Devineur Retrouveur. Les règles suivent la planche de style :
+   coins droits = on peut cliquer (et géo-repères, bandes jaunes) ; coins arrondis = fonds, cadres et logos */
+
+/* ---------- POLICES (dossier « polices », toutes libres) ---------- */
+@font-face { font-family: "Fustat"; src: url("polices/Fustat.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url("polices/AlbertSans-SemiBoldItalic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "Girassol"; src: url("polices/Girassol.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Hepta Slab"; src: url("polices/HeptaSlab-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+/* ---------- COULEURS, TRAITS ET ARRONDIS ---------- */
+:root {
+  --encre: #000;
+  --blanc: #fff;
+  --ciel: #00c0e8;            /* en-tête et pied de page */
+  --pre: #aff4c6;             /* fond du jeu */
+  --jaune: #ffcc00;
+  --jaune-survol: #fff1b8;
+  --rouge: #ec221f;           /* bordures */
+  --rouge-texte: #d91e18;     /* fond rouge sous un texte blanc */
+  --vert: #15803d;
+  --bleu: #006fd6;
+  --brun: #8f6444;
+  --cadre-victoire: #00611a;
+  --poteau: #474747;
+  --gris: #d9d9d9;
+  --focus: #949494;           /* contour au clavier, hors des formes */
+
+  --trait-fin: 2px;
+  --trait: 4px;
+  --trait-agglo: 6px;
+  --rayon-petit: 6px;
+  --rayon-panneau: 14px;
+  --rayon-bloc: 24px;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+  font: 600 16px/24px "Fustat", system-ui, sans-serif; color: var(--encre);
+  background: linear-gradient(-22.87deg, rgba(175,244,198,.2) 9%, rgba(136,230,77,.2) 50%, rgba(0,178,255,.2) 91%), var(--pre);
+}
+main { flex: 1; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 20px; line-height: 26px; font-weight: 800; text-transform: uppercase; }
+h3 { font-size: 16px; line-height: 20px; font-weight: 800; }
+button, select { font: inherit; color: inherit; cursor: pointer; margin: 0; }
+.petit { font-size: 14px; line-height: 18px; color: var(--poteau); }
+/* lu par les lecteurs d'écran, invisible à l'écran */
+.lecture { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- CE QUI SE CLIQUE ---------- */
+.clic { transition: background-color .15s; }
+.clic:hover, .clic:focus-visible { background-color: var(--jaune-survol); }
+.clic:active { background-color: var(--jaune); }
+.clic:disabled { background-color: var(--gris); color: var(--poteau); border-style: dashed; cursor: not-allowed; }
+/* au clavier : un fin trait gris. Posé dans le contour noir quand il est épais, juste autour sinon */
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.bouton:focus-visible, .mode:focus-visible, .lancer:focus-visible, .reglage select:focus-visible { outline-color: var(--gris); outline-offset: -3px; }
+
+/* ---------- PANNEAU D'AGGLOMÉRATION ---------- */
+.agglo { position: relative; display: inline-flex; flex-direction: column; align-items: center; padding: 0; border: 0; background: none; color: inherit; text-decoration: none; }
+.plaque {
+  display: flex; align-items: center; justify-content: center; text-align: center; min-height: 50px; padding: 4px 18px;
+  background: var(--blanc); border: var(--trait-agglo) solid var(--rouge); border-radius: var(--rayon-panneau); box-shadow: 0 0 0 4px var(--blanc);
+  font-weight: 800; font-size: 16px; line-height: 20px; text-transform: uppercase; transition: background-color .15s;
+}
+.panonceau { background: var(--jaune); border-radius: var(--rayon-petit); font-weight: 800; font-size: 14px; line-height: 18px; padding: 2px 12px; margin-bottom: 6px; }
+.agglo.grand .plaque { font-size: 28px; line-height: 34px; min-height: 96px; padding: 12px 28px; }
+button.agglo:hover .plaque, a[href].agglo:hover .plaque, .agglo:focus-visible .plaque { background: var(--jaune-survol); }
+/* rubrique ouverte : jaune pendant 5 secondes, puis retour au blanc */
+.agglo.ici .plaque { animation: ici 6s; }
+@keyframes ici { 0%, 83% { background: var(--jaune); } 100% { background: var(--blanc); } }
+.agglo:focus-visible { outline: none; }
+.agglo:focus-visible .plaque { outline: 2px solid var(--gris); outline-offset: -4px; }
+
+/* ---------- EN-TÊTE ET PIED DE PAGE ---------- */
+.tete, footer { background: var(--ciel); padding: 0 max(48px, calc((100% - 1500px) / 2 + 48px)); }
+.tete { height: 112px; display: flex; align-items: center; justify-content: space-between; }
+.logo { text-align: center; padding: 0; border: 0; background: none; line-height: 0; }
+footer { margin-top: 32px; padding-top: 24px; padding-bottom: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.cartouche {
+  display: block; padding: 6px 16px; border: 0; background: var(--encre); color: var(--blanc); text-align: left; text-decoration: none;
+  font: italic 600 20px/28px "Albert Sans", system-ui, sans-serif; text-transform: none;
+}
+button.cartouche:hover, a.cartouche:hover, .cartouche:focus-visible { background: var(--jaune); color: var(--encre); }
+
+/* ---------- BLOCS ET BOUTONS ---------- */
+.bloc { background: var(--blanc); border: var(--trait) solid var(--encre); border-radius: var(--rayon-bloc); }
+.total { background: var(--jaune); font-weight: 800; padding: 3px 8px; }
+.bouton {
+  display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 48px; padding: 6px 20px;
+  background-color: var(--blanc); border: var(--trait) solid var(--encre); border-radius: 0;
+  font-weight: 800; font-size: 16px; line-height: 20px; text-transform: uppercase;
+}
+.bouton small { display: block; font-size: 14px; line-height: 17px; font-weight: 600; text-transform: none; }
+.bouton.arret { width: 100%; padding: 4px 10px; border-width: var(--trait-fin); justify-content: flex-start; text-align: left; }
+.interdit { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--blanc); border: 7px solid var(--rouge); box-shadow: 0 0 0 1px var(--encre); }
+/* « Passer » et « Bilan » : posés sur le bloc du score */
+.bouton.onglet { min-height: 44px; border-bottom: 0; border-radius: 14px 14px 0 0; font-size: 20px; line-height: 26px; }
+.bouton.onglet img { width: 31px; height: 26px; }
+
+/* ---------- CHOIX DU MODE ---------- */
+#menu { width: min(752px, 100%); margin: 0 auto; padding: 28px 16px 0; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+#menu > .agglo { margin-bottom: 16px; }
+#menu > *:not(.agglo) { width: 100%; }
+#modes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mode { display: flex; flex-direction: column; background-color: var(--blanc); border: var(--trait) solid var(--encre); border-radius: 0; padding: 16px; text-align: left; }
+.mode .haut { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 24px; line-height: 32px; text-transform: uppercase; }
+.mode .haut img { width: 80px; height: 76px; object-fit: contain; }
+.mode .total { align-self: stretch; margin: 12px 0 10px; }
+.mode .regles { line-height: 23px; }
+.mode.perso { flex-direction: row; align-items: center; gap: 18px; scroll-margin-top: 16px; }
+.mode.perso b { flex: 1; font-size: 24px; line-height: 30px; font-weight: 800; text-transform: uppercase; }
+.bis { flex: none; width: 104px; height: 104px; }
+
+/* mode régional : un panneau touristique d'autoroute */
+.regional { background: var(--brun); color: var(--blanc); border: var(--trait) solid var(--brun); }
+.regional img { display: block; width: min(506px, 90%); margin: 12px auto 10px; }
+.regional .bas { display: flex; border-top: var(--trait) solid var(--blanc); }
+.regional b { padding: 14px 20px; font-weight: 800; font-size: 24px; line-height: 30px; text-transform: uppercase; border-right: var(--trait) solid var(--blanc); }
+.regional select {
+  flex: 1; min-width: 0; border: 0; border-radius: 0; appearance: none; -webkit-appearance: none; padding: 0 48px 0 20px; font-weight: 800; font-size: 20px; color: var(--blanc);
+  background: var(--brun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath fill='%23fff' d='M0 0h22L11 18z'/%3E%3C/svg%3E") no-repeat right 18px center;
+}
+.regional select:hover, .regional select:focus-visible { background-color: #7a5439; }
+.regional select:focus-visible { outline-color: var(--gris); outline-offset: -5px; }
+.regional option { background: var(--blanc); color: var(--encre); }
+
+/* paramètres personnalisés */
+#perso { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+#perso .cartouche, #perso .large, #perso .lancer { grid-column: 1 / 3; }
+#perso .cartouche { justify-self: center; width: 280px; margin-top: 8px; }
+.reglage.large { justify-self: center; width: calc(50% - 8px); }
+.reglage { position: relative; display: block; }
+.reglage b { position: absolute; left: 20px; top: 13px; font-weight: 800; font-size: 18px; line-height: 23px; text-transform: uppercase; pointer-events: none; z-index: 1; }
+.reglage select {
+  display: block; width: 100%; height: 76px; padding: 34px 48px 8px 16px; border: var(--trait) solid var(--encre); border-radius: 0; appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background: var(--blanc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='18'%3E%3Cpath d='M0 0h22L11 18z'/%3E%3C/svg%3E") no-repeat right 16px center;
+}
+.reglage select:hover, .reglage select:focus-visible { background-color: var(--jaune-survol); }
+
+/* « Lancer le retrouvage », en panneau directionnel */
+.lancer { display: flex; justify-content: space-between; width: min(440px, 100%); margin: 8px auto 0; padding: 0; border: var(--trait) solid var(--encre); border-radius: 0; background-color: var(--blanc); text-align: left; }
+.lancer span { padding: 14px 24px; font: italic 600 28px/36px "Albert Sans", system-ui, sans-serif; -webkit-text-stroke: .6px; }
+.lancer svg { width: 130px; margin: -1px -1px -1px 0; }
+#erreurMenu { min-height: 24px; text-align: center; color: var(--rouge-texte); }
+#erreurMenu:not(:empty) { background: var(--blanc); }
+
+/* ---------- ÉCRAN DE JEU ---------- */
+#jeu { max-width: 1596px; margin: 0 auto; padding: 38px 48px 0; }
+.ligne { display: flex; gap: 12px; margin-bottom: 12px; }
+.ligne .bloc { min-height: 66px; border-radius: var(--rayon-panneau); font-size: 20px; line-height: 26px; font-weight: 800; }
+.agglo.titre { flex: none; padding: 4px; }
+.agglo.titre .plaque { height: 58px; font-size: 20px; line-height: 24px; }
+.agglo.titre .panonceau { position: absolute; top: -26px; margin: 0; box-shadow: 0 0 0 2px var(--blanc); }
+.nom { flex: 1; min-width: 0; display: flex; align-items: center; gap: 16px; padding: 6px 16px; }
+#cible { flex: 1; font-size: 24px; line-height: 28px; }
+.nom .petit { text-align: right; font-weight: 600; }
+.nom svg { flex: none; }
+#manche img, #bilanMode img { width: 22px; height: 22px; margin: 0 6px; vertical-align: -6px; }
+.annonce #cible, .annonce #map { visibility: hidden; }
+#blocChrono { flex: none; min-width: 120px; padding: 0 12px; display: flex; align-items: center; justify-content: center; }
+#blocChrono { background: var(--jaune); }
+#blocChrono.urgent { background: var(--rouge-texte); color: var(--blanc); }
+.points { flex: none; width: 320px; padding: 4px 12px; display: flex; flex-direction: column; justify-content: center; text-align: center; }
+
+.plateau { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 12px; }
+.gauche { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+#zoneCarte { position: relative; }
+/* la carte prend la hauteur qui reste, pour que tout tienne sans faire défiler */
+#map { height: calc(100vh - 396px); min-height: 400px; border: var(--trait) solid var(--encre); border-radius: var(--rayon-bloc); cursor: crosshair; font: inherit; background: #55654a; }
+#map:focus-visible { outline-offset: -3px; outline-color: var(--gris); }
+/* au clavier : une mire au centre de la carte */
+#mire { display: none; position: absolute; z-index: 900; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px; pointer-events: none;
+  background: linear-gradient(#fff,#fff) center/2px 100% no-repeat, linear-gradient(#fff,#fff) center/100% 2px no-repeat; filter: drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000); }
+.clavier #map:focus ~ #mire { display: block; }
+
+/* boutons de Leaflet, à la façon du site */
+.leaflet-container .leaflet-bar { border: var(--trait-fin) solid var(--encre); border-radius: 0; box-shadow: none; }
+.leaflet-container .leaflet-bar a { width: 34px; height: 34px; line-height: 32px; border-radius: 0; border-color: var(--encre); color: var(--encre); font-family: inherit; font-weight: 800; }
+.leaflet-container .leaflet-bar a:hover, .leaflet-container .leaflet-bar a:focus-visible { background: var(--jaune-survol); }
+.leaflet-container .leaflet-control-attribution { font-size: 11px; line-height: 15px; border-radius: 0; padding: 0 14px 0 6px; }
+
+/* colonne de droite : elle garde la hauteur de la carte et des géo-repères, la liste des essais défile */
+aside { height: 0; min-height: 100%; padding: 10px 14px; display: flex; flex-direction: column; overflow: auto; }
+aside h2 { margin-bottom: 6px; }
+#historique { flex: 0 1 auto; min-height: 104px; margin: 0; padding: 0; list-style: none; overflow: auto; font-size: 14px; line-height: 18px; }
+#historique li { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; border-bottom: 1px solid var(--gris); }
+#historique li:last-child { border-bottom: 0; }
+#historique img { flex: none; width: 40px; height: 40px; object-fit: contain; }
+
+#titreIndices { margin-top: 10px; }
+#indices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.indice { display: block; text-align: left; min-height: 52px; padding: 4px 10px; background-color: var(--blanc); border: var(--trait-fin) solid var(--encre); border-radius: 0; font-size: 14px; line-height: 18px; }
+.indice b { display: block; font-weight: 800; text-transform: uppercase; }
+.indice.pris { background-color: var(--gris); }
+.indice.pris[data-indice="voisines"], .indice.pris[data-indice="ville"] { grid-column: 1 / 3; }
+
+#resultat:not(:empty) { margin: 12px 0 0; }
+#finDuJour { display: grid; gap: 12px; margin-top: 10px; }
+#btnAbandon { flex: none; margin-top: 12px; }
+
+/* ---------- GÉO-REPÈRES ---------- */
+#blocReperes { padding: 6px 14px 10px; }
+#reperes { display: flex; gap: 10px; min-height: 88px; }
+.place { flex: 1 1 0; display: flex; align-items: center; justify-content: center; text-align: center; border: 2px dashed var(--poteau); padding: 0 8px; font-size: 14px; line-height: 18px; color: var(--poteau); display: grid; place-content: center; }
+.repere { flex: 1 1 auto; min-width: 162px; display: flex; flex-direction: column; }
+.repere.en-attente { visibility: hidden; }
+.carte { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 5px 14px 5px 10px; color: var(--blanc); font-size: 14px; line-height: 18px; }
+.carte b { display: block; font-weight: 800; font-size: 15px; line-height: 16px; text-transform: uppercase; }
+.carte .distance { display: block; }
+.picto { flex: none; width: 50px; height: 48px; display: flex; align-items: center; justify-content: center; }
+.picto img { width: 100%; height: 100%; object-fit: contain; }
+.repere.eau .carte { background: var(--encre); }
+.repere.autoroute .carte { background: var(--bleu); }
+.repere.nationale .carte { background: var(--vert); }
+.repere.nationale .picto { width: 48px; background: var(--bleu); padding: 7px; }
+.repere.autoroute .carte b, .repere.nationale .carte b { display: table; background: var(--rouge-texte); padding: 2px 10px; }
+.repere.village .carte { background: var(--brun); }
+.repere.parc .carte { background: var(--blanc); color: var(--encre); border: var(--trait-fin) solid var(--encre); }
+.repere.parc { flex-shrink: 5; }
+.repere.parc .carte b { font-size: 14px; line-height: 15px; }
+.repere.cliquable .carte { cursor: pointer; }
+/* la couche au premier plan, et l'objet mis en surbrillance sur la carte */
+.repere.devant .carte { box-shadow: inset 0 -5px 0 var(--jaune); }
+.repere.active .carte { box-shadow: inset 0 0 0 4px var(--jaune); }
+
+.actions { display: flex; gap: 4px; height: 28px; }
+.actions button { border: 0; background: var(--jaune); border-radius: var(--rayon-petit) var(--rayon-petit) 0 0; font-weight: 800; font-size: 14px; line-height: 18px; padding: 4px 10px; white-space: nowrap; }
+.actions button:hover { background: var(--encre); color: var(--jaune); }
+
+/* le même panneau, en grand par-dessus la carte (Leaflet monte jusqu'à z-index 1000) */
+.repere.panneau { position: absolute; z-index: 1100; top: 16px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: calc(100% - 340px); border: var(--trait-fin) solid var(--blanc); box-shadow: 0 4px 18px rgba(0,0,0,.4); cursor: pointer; }
+.panneau .carte { gap: 18px; padding: 14px 24px 14px 16px; font-size: 18px; line-height: 24px; }
+.panneau .carte b, .panneau.parc .carte b { font-size: 24px; line-height: 28px; margin: 2px 0; }
+.panneau .picto, .panneau.nationale .picto { width: 84px; height: 80px; }
+
+/* boutons des couches, qui servent de légende */
+#couches { position: absolute; z-index: 1050; top: 16px; right: 16px; display: flex; flex-direction: column; gap: 6px; }
+.couche { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 2px 12px; background-color: var(--blanc); border: var(--trait-fin) solid var(--encre); border-radius: 0; font-size: 14px; line-height: 18px; font-weight: 800; }
+.couche i { flex: none; width: 22px; font-style: normal; text-align: center; }
+.couche i.eau, .couche i.route { height: 6px; border: 1px solid var(--encre); }
+.couche i.village::before { content: "★"; color: var(--brun); font-size: 20px; line-height: 18px; }
+.couche i.parc { width: 18px; height: 18px; margin: 0 2px; border: 2px dashed var(--vert); background: #c9f7cf; }
+#couches.loin .couche i.village { opacity: .45; }
+#couches.loin .couche i.village + span::after { content: " (zoomez)"; font-weight: 600; }
+.couche[aria-pressed="false"] { background-color: var(--gris); color: var(--poteau); }
+.couche[aria-pressed="false"] i { opacity: .45; }
+
+/* ---------- ÉCRANS DE FIN (par-dessus la carte) ---------- */
+#finManche { position: absolute; z-index: 1150; left: 62px; top: 50%; transform: translateY(-50%); width: 410px; max-height: calc(100% - 16px); overflow: auto; display: flex; flex-direction: column; }
+#btnSuivant { align-self: flex-end; margin-right: 24px; }
+.score { display: flex; gap: 12px; justify-content: space-between; padding: 10px 14px; }
+.score > div:first-child { flex: 1; }
+.score .total { margin-top: 8px; white-space: nowrap; }
+.signe { flex: none; width: 116px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.signe img { width: 116px; height: 120px; object-fit: contain; }
+/* le commentaire, comme un panonceau sous un panneau de route */
+.signe .texte { width: 100%; background: var(--blanc); border: var(--trait-fin) solid var(--encre); border-radius: var(--rayon-petit); text-align: center; font-size: 14px; line-height: 17px; font-weight: 800; padding: 3px 4px; }
+#victoire { margin-top: 10px; padding: 8px 16px; text-align: center; background: var(--bleu); color: var(--blanc); border: 8px solid var(--cadre-victoire); font: 400 26px/28px "Girassol", Georgia, serif; }
+#victoire b { display: block; margin-top: 4px; font: 700 22px/28px "Hepta Slab", Georgia, serif; }
+
+/* (quasi-)trouvée : en haut de la carte, pour laisser voir l'endroit cliqué */
+#quasi { position: absolute; z-index: 1155; left: 62px; top: 14px; width: 330px; padding: 12px 16px; display: grid; gap: 8px; }
+#quasi p { line-height: 21px; }
+
+#bilan { position: absolute; z-index: 1160; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(720px, calc(100% - 24px)); max-height: calc(100% - 16px); overflow: auto; padding: 14px 18px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px 28px; }
+#bilanLignes { margin: 8px 0; padding: 0; list-style: none; }
+#bilanLignes li { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; border-bottom: 1px solid var(--gris); line-height: 20px; }
+#bilanLignes b { white-space: nowrap; font-weight: 800; }
+#bilan .bouton { width: 100%; margin-bottom: 10px; }
+
+.partage h3 { margin-bottom: 8px; }
+.partage p { min-height: 24px; font-size: 14px; }
+.boutonsPartage { display: flex; gap: 8px; }
+.boutonsPartage a, .boutonsPartage button { width: 46px; height: 46px; padding: 0; border: var(--trait-fin) solid var(--encre); background: none; }
+.boutonsPartage a:hover, .boutonsPartage button:hover { box-shadow: 0 0 0 3px var(--jaune); }
+.boutonsPartage img { display: block; width: 100%; height: 100%; }
+
+/* ---------- FENÊTRES ---------- */
+dialog { width: min(640px, calc(100% - 32px)); max-height: calc(100vh - 32px); padding: 20px 24px; color: inherit; }
+dialog::backdrop { background: rgba(0,0,0,.5); }
+dialog h3 { margin-top: 16px; }
+dialog p { margin-top: 6px; }
+dialog mark { background: var(--jaune); font-weight: 800; padding: 1px 6px; }
+dialog sup { line-height: 0; }
+dialog a { color: inherit; }
+dialog .bouton { margin-top: 18px; }
+#quitter { width: min(480px, calc(100% - 32px)); }
+#quitter .bouton { width: 100%; margin-top: 12px; }
+
+/* grands panneaux : annonce d'une partie avec chrono, pause, réglages impossibles */
+#annonce, #pause, #refus { width: min(560px, calc(100% - 32px)); padding: 0; border: 0; background: none; overflow: visible; }
+#annonce::backdrop, #pause::backdrop { background: rgba(0,0,0,.8); }
+dialog .cadre { display: flex; gap: 20px; padding: 18px 20px; background: var(--blanc); border: var(--trait) solid var(--encre); }
+dialog .cadre > img { flex: none; width: 84px; height: 84px; }
+dialog .cadre > div { flex: 1; }
+dialog h2 { font-size: 24px; line-height: 32px; }
+#annonceMode { margin: 8px 0 10px; }
+#annonceSortie { margin-left: auto; margin-right: 20px; }
+
+/* ---------- TRANSITION : les trois pièces du logo, en grand ---------- */
+#transition { position: fixed; inset: 0; z-index: 2000; overflow: hidden; }
+#transition svg { position: absolute; left: 50%; width: min(1100px, 96vw); overflow: visible; font-family: "Fustat", sans-serif; font-weight: 800; }
+#panneauDroite { top: calc(50vh - min(222px, 19.4vw)); margin-left: calc(min(1100px, 96vw) * -.47); }
+#panneauGauche { top: calc(50vh + 6px); margin-left: calc(min(1100px, 96vw) * -.53); }
+#transition #panneauLe { width: min(190px, 17vw); top: calc(50vh - min(330px, 29vw)); margin-left: calc(min(190px, 17vw) * -.5); }
+
+/* ---------- BORNES SUR LA CARTE ---------- */
+.borne div { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; font-family: "Fustat", sans-serif; }
+.borne div::after { content: ""; width: 8px; height: 24px; background: var(--poteau); outline: 1px solid rgba(255,255,255,.7); }
+.borne b { position: relative; z-index: 1; white-space: nowrap; font-weight: 800; font-size: 18px; line-height: 24px; padding: 3px 12px; border-radius: var(--rayon-petit); color: var(--blanc); }
+.borne .proche { background: var(--vert); }
+.borne .moyen { background: var(--jaune); color: var(--encre); }
+.borne .loin { background: var(--rouge-texte); }
+.borne .ici { background: var(--blanc); color: var(--encre); border: var(--trait-agglo) solid var(--rouge); border-radius: var(--rayon-panneau); box-shadow: 0 0 0 3px var(--blanc); text-transform: uppercase; }
+.borne .panonceau { text-transform: uppercase; }
+.borne.ancienne b { font-size: 14px; line-height: 18px; padding: 2px 8px; }
+.borne.ancienne div::after { width: 6px; height: 14px; }
+
+/* ---------- NOMS SUR LA PHOTO ---------- */
+.ville { white-space: nowrap; pointer-events: none; }
+.ville::before { content: ""; position: absolute; left: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #fff; border: 2px solid #000; }
+.ville span, .libelle span { font-family: "Fustat", sans-serif; font-weight: 700; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 4px #000; }
+.ville span { position: absolute; left: 8px; top: -9px; font-size: 14px; line-height: 18px; color: #fff; }
+
+/* noms des cours d'eau, routes et parcs, centrés sur leur tracé */
+.libelle { white-space: nowrap; }
+.libelle span { position: absolute; transform: translate(-50%, -50%); font-size: 14px; line-height: 17px; }
+.libelle.eau span { color: #a5e2ff; font-style: italic; }
+.libelle.parc span { color: #b4ffbd; }
+.libelle.route span { background: var(--rouge-texte); color: #fff; border: 1px solid #fff; border-radius: 4px; padding: 0 5px; text-shadow: none; }
+.libelle.village span { color: #ffe9a8; transform: none; left: 12px; top: -9px; }
+.libelle.retrait span { font-size: 12px; line-height: 15px; opacity: .7; }
+/* étoile brune au contour blanc */
+.etoile { color: var(--brun); font-size: 20px; line-height: 0; margin-left: -10px !important; --c: 1.5px; text-shadow: var(--c) 0 #fff, calc(var(--c) * -1) 0 #fff, 0 var(--c) #fff, 0 calc(var(--c) * -1) #fff, 1px 1px #fff, -1px 1px #fff, 1px -1px #fff, -1px -1px #fff, 0 0 4px #000; }
+.etoile.petite { font-size: 11px; margin-left: -5px !important; --c: 1px; }
+.etoile.forte { font-size: 38px; margin-left: -19px !important; --c: 3px; text-shadow: 3px 0 var(--jaune), -3px 0 var(--jaune), 0 3px var(--jaune), 0 -3px var(--jaune), 2px 2px var(--jaune), -2px 2px var(--jaune), 2px -2px var(--jaune), -2px -2px var(--jaune), 0 0 8px #000; }
+
+/* ---------- TABLETTES ET PETITES FENÊTRES (le téléphone est dans mobile.css) ---------- */
+@media (max-width: 1180px) {
+  .tete, footer { padding-left: 20px; padding-right: 20px; }
+  #jeu { padding-left: 20px; padding-right: 20px; }
+  .plateau { grid-template-columns: minmax(0, 1fr) 290px; }
+  .points { width: 290px; }
+}
+@media (max-width: 940px) {
+  .tete { height: auto; padding-top: 10px; padding-bottom: 12px; gap: 8px; }
+  .tete .plaque { font-size: 14px; line-height: 17px; padding: 4px 8px; }
+  .logo svg { width: 100%; height: auto; }
+  .ligne { flex-wrap: wrap; }
+  .agglo.titre { flex: 1 1 100%; }
+  .agglo.titre .plaque { width: 100%; }
+  .nom { flex: 1 1 100%; }
+  .points, #blocChrono { flex: 1; width: auto; }
+  .plateau { grid-template-columns: minmax(0, 1fr); }
+  #map { height: 52vh; min-height: 300px; }
+  #couches span { display: none; }
+  .couche { padding: 2px 8px; }
+  .repere.panneau { max-width: calc(100% - 24px); }
+  .panneau .carte { padding: 8px 12px; font-size: 14px; line-height: 18px; }
+  .panneau .carte b, .panneau.parc .carte b { font-size: 18px; line-height: 22px; }
+  .panneau .picto, .panneau.nationale .picto { width: 48px; height: 48px; }
+  #reperes { display: grid; grid-template-columns: 1fr 1fr; }
+  .place { min-height: 60px; }
+  aside { height: auto; min-height: 0; }
+  #historique { max-height: 260px; }
+  /* le score passe sous la carte pour ne pas la cacher */
+  #quasi { position: static; width: auto; margin-top: 10px; }
+  #finManche, #bilan { position: static; transform: none; width: auto; margin-top: 10px; max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

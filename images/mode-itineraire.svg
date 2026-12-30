@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" fill="none" viewBox="176 192 150 150">
+  <g>
+    
+    
+    <path fill="#AC7F5E" d="M176 192h150v150H176z"></path>
+    <path stroke="#fff" stroke-width="4" d="M183 199h135v135H183z"></path>
+    <circle cx="215.5" cy="229.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="222.5" cy="244.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="267.5" cy="244.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="252.5" cy="244.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="237.5" cy="244.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="207.5" cy="244.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="245.5" cy="229.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="260.5" cy="229.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="230.5" cy="229.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="215.5" cy="259.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="245.5" cy="259.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="260.5" cy="259.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="230.5" cy="259.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="222.5" cy="274.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="252.5" cy="274.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="237.5" cy="274.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="230.5" cy="289.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="245.5" cy="289.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <circle cx="238.5" cy="304.5" r="5.5" stroke="#fff" stroke-width="4"></circle>
+    <path stroke="#fff" stroke-width="4" d="M285.244 274.479c9.7 1.528 18.045-47.137 17.38-47.242l-1.294-.204-19.012-2.993c-1.046-.165-6.775 48.912 2.926 50.439Zm0 0-5.387 34.208m0 0-5.896-.928m5.896.928 5.802.914"></path>
+    
+    
+    
+    
+    
+    
+    <mask id="c" fill="#fff">
+      <use href="#b"></use>
+    </mask>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <mask id="d" fill="#fff">
+      <path d="M253.17 791.5c1.924-3.333 6.736-3.333 8.66 0l73.179 126.75c1.925 3.333-.481 7.5-4.33 7.5H184.321c-3.849 0-6.255-4.167-4.33-7.5z"></path>
+    </mask>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <mask id="f" fill="#fff">
+      <use href="#e"></use>
+    </mask>
+    
+    
+    
+    
+  </g>
+  <defs>
+    <path id="b" d="M1018.17 791.5c1.92-3.333 6.74-3.333 8.66 0l73.18 126.75c1.92 3.333-.48 7.5-4.33 7.5H949.321c-3.849 0-6.255-4.167-4.33-7.5z"></path>
+    <path id="e" d="M1364.63 1673.82v-65.44H1450l-53.77-50.08h35.61l-54.5-50.5h35.61l-64.49-59.89-45.95 42.68 40.14 37.98h-39.96l59.94 55.48h-112.62v24.18h81.74v62.6c-28.88-2.28-61.21-3.84-96.27-4.13v-94.03h96.27l-59.94-55.48h39.96l-61.76-58.33h39.96l-72.65-66.86-72.66 66.86h39.96l-61.75 56.91h41.77l-61.76 56.9h96.27v94.03c-34.87.29-67.38 1.71-96.27 3.99v-62.31h81.74v-24.19h-112.43l61.76-56.9h-41.78l40.5-36.85-45.77-42.39-63.76 59.32h34.52l-54.5 51.22h36.33L985 1608.38h85.37v65.44c-52.67 5.69-85.37 14.22-85.37 24.18h465c0-9.82-33.24-18.49-85.37-24.18"></path>
+    
+  </defs>
+</svg>

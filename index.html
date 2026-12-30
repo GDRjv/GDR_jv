@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Le Devineur Retrouveur</title>
+  <meta name="description" content="Retrouvez de petites communes de France sur la photo aérienne. Une nouvelle commune chaque jour à midi.">
+
+  <!-- Leaflet 1.9.4, copié dans le dossier « leaflet » -->
+  <link rel="stylesheet" href="leaflet/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mobile.css">  <!-- la version téléphone -->
+</head>
+
+<body>
+
+<!-- les panneaux qui passent entre deux écrans (voir commun.js) -->
+<div id="transition" aria-hidden="true" hidden>
+  <svg id="panneauLe" viewBox="0 0 50 28"><rect x="2" y="2" width="46" height="24" rx="6" fill="#fc0" stroke="#000" stroke-width="3"/><text x="25" y="20" text-anchor="middle" font-size="16">LE</text></svg>
+  <svg id="panneauDroite" viewBox="18 18 286 56"><path d="M24.0 32.0Q24 24 32.0 24.0L259.0 24.0Q268 24 275.3 29.3L292.4 41.9Q298 46.0 292.4 50.1L275.3 62.7Q268 68 259.0 68.0L32.0 68.0Q24 68 24.0 60.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 33.0Q28 28 33.0 28.0L254.0 28.0Q261 28 266.6 32.2L281.0 43.0Q285 46.0 281.0 49.0L266.6 59.8Q261 64 254.0 64.0L33.0 64.0Q28 64 28.0 59.0Z" fill="var(--blanc)"/><text x="40" y="54" text-anchor="start" font-size="23">DEVINEUR</text></svg>
+  <svg id="panneauGauche" viewBox="0 70 286 56"><path d="M280.0 84.0Q280 76 272.0 76.0L45.0 76.0Q36 76 28.7 81.3L11.6 93.9Q6 98.0 11.6 102.1L28.7 114.7Q36 120 45.0 120.0L272.0 120.0Q280 120 280.0 112.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 85.0Q276 80 271.0 80.0L50.0 80.0Q43 80 37.4 84.2L23.0 95.0Q19 98.0 23.0 101.0L37.4 111.8Q43 116 50.0 116.0L271.0 116.0Q276 116 276.0 111.0Z" fill="var(--blanc)"/><text x="264" y="106" text-anchor="end" font-size="23">RETROUVEUR</text></svg>
+</div>
+<script>try { if (sessionStorage.getItem("transition")) { sessionStorage.removeItem("transition"); document.getElementById("transition").hidden = false; } } catch (e) {}</script>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="tete">
+  <button class="agglo" id="versModes"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Retrouver la<br>commune</span></button>
+  <button class="logo" id="versJour" aria-label="Le Devineur Retrouveur, retour à la commune du jour">
+    <svg width="214" height="103" viewBox="0 0 304 146" aria-hidden="true"><g font-family="Fustat" font-weight="800" fill="var(--encre)"><path d="M145 14h14v132h-14z" fill="var(--poteau)"/><rect x="129" y="2" width="46" height="24" rx="6" fill="var(--jaune)" stroke="var(--encre)" stroke-width="3"/><text x="152" y="20" text-anchor="middle" font-size="16">LE</text><path d="M24.0 42.0Q24 34 32.0 34.0L259.0 34.0Q268 34 275.3 39.3L292.4 51.9Q298 56.0 292.4 60.1L275.3 72.7Q268 78 259.0 78.0L32.0 78.0Q24 78 24.0 70.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 43.0Q28 38 33.0 38.0L254.0 38.0Q261 38 266.6 42.2L281.0 53.0Q285 56.0 281.0 59.0L266.6 69.8Q261 74 254.0 74.0L33.0 74.0Q28 74 28.0 69.0Z" fill="var(--blanc)"/><path d="M280.0 94.0Q280 86 272.0 86.0L45.0 86.0Q36 86 28.7 91.3L11.6 103.9Q6 108.0 11.6 112.1L28.7 124.7Q36 130 45.0 130.0L272.0 130.0Q280 130 280.0 122.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 95.0Q276 90 271.0 90.0L50.0 90.0Q43 90 37.4 94.2L23.0 105.0Q19 108.0 23.0 111.0L37.4 121.8Q43 126 50.0 126.0L271.0 126.0Q276 126 276.0 121.0Z" fill="var(--blanc)"/><text x="40" y="64" text-anchor="start" font-size="23">DEVINEUR</text><text x="264" y="116" text-anchor="end" font-size="23">RETROUVEUR</text></g></svg>
+  </button>
+  <a class="agglo" id="versVille" href="deviner-la-ville.html" data-page><span class="panonceau">?</span><span class="plaque">Deviner<br>la ville</span></a>
+  <button class="telephone clic" id="btnMenuTelephone" aria-label="Menu" aria-expanded="false" aria-controls="menuTelephone"><i></i><i></i><i></i></button>
+</header>
+<nav id="menuTelephone" class="telephone" hidden></nav>  <!-- rempli par mobile.js -->
+
+<main>
+
+<!-- ===================== CHOIX DU MODE ===================== -->
+<section id="menu" hidden>
+  <div class="agglo grand"><span class="panonceau" aria-hidden="true">?</span><h1 class="plaque">Les modes de jeu du<br>retrouveur de communes</h1></div>
+
+  <div id="modes"></div>  <!-- les quatre cartes, fabriquées par jeu.js -->
+
+  <div class="regional">
+    <img src="images/mode-regional.svg" alt="">
+    <div class="bas">
+      <b>Mode régional</b>
+      <select id="regionMode" aria-label="Votre région">
+        <option value="">Sélectionnez votre région</option>
+      </select>
+    </div>
+  </div>
+  <div id="regional" hidden>
+    <button class="lancer clic" id="btnRegional">
+      <span>Lancer le<br>retrouvage</span>
+      <svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v86H0l98-43z"/></svg>
+    </button>
+  </div>
+
+  <button class="mode clic perso" id="btnPerso" aria-expanded="false" aria-controls="perso">
+    <img class="bis" src="images/itineraire-bis.svg" alt=""><b>Paramètres personnalisés</b>
+    <span class="regles">Choisissez les<br>paramètres de<br>votre partie</span>
+  </button>
+
+  <div id="perso" hidden>
+    <h2 class="cartouche">Paramètres de la partie</h2>
+    <label class="reglage large"><b>Taille des communes</b>
+      <select id="taille">
+        <option value="0-1000" selected>Moins de 1 000 habitants</option>
+        <option value="300-1000">De 300 à 1 000 habitants</option>
+        <option value="0-300">Moins de 300 habitants</option>
+      </select>
+    </label>
+    <label class="reglage "><b>Chrono</b>
+      <select id="chrono">
+        <option value="0" selected>Sans chrono</option>
+        <option value="40">40 secondes par commune</option>
+        <option value="60">1 minute par commune</option>
+        <option value="120">2 minutes par commune</option>
+        <option value="240">4 minutes par commune</option>
+      </select>
+    </label>
+    <label class="reglage "><b>Région</b>
+      <select id="regionSelect">
+        <option value="" selected>Toute la France</option>
+      </select>
+    </label>
+    <label class="reglage "><b>Nb. de communes</b>
+      <select id="nbManches">
+        <option value="2">2 communes</option>
+        <option value="4">4 communes</option>
+        <option value="5" selected>5 communes</option>
+        <option value="8">8 communes</option>
+      </select>
+    </label>
+    <label class="reglage "><b>Nb. d'essais</b>
+      <select id="nbClics">
+        <option value="4">4 essais</option>
+        <option value="7">7 essais</option>
+        <option value="8" selected>8 essais</option>
+        <option value="12">12 essais</option>
+      </select>
+    </label>
+    <h2 class="cartouche">Aides</h2>
+    <label class="reglage "><b>Géo-repères</b>
+      <select id="reperesPerso">
+        <option value="4-auto">4, surbrillance automatique</option>
+        <option value="4-payante" selected>4, format standard</option>
+        <option value="2-aucune">2, sans surbrillance</option>
+      </select>
+    </label>
+    <label class="reglage "><b>Boussole</b>
+      <select id="boussole">
+        <option value="gratuite">Automatique, dès le premier essai</option>
+        <option value="payante" selected>Non automatique (indice payant)</option>
+      </select>
+    </label>
+    <label class="reglage large"><b>Fond de carte</b>
+      <select id="fond">
+        <option value="libelles">Avec libellés</option>
+        <option value="progressif" selected>Progressif</option>
+        <option value="aucun">Sans libellés</option>
+      </select>
+    </label>
+    <button class="lancer clic" id="btnLancerPerso">
+      <span>Lancer le<br>retrouvage</span>
+      <svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v86H0l98-43z"/></svg>
+    </button>
+  </div>
+
+  <p id="erreurMenu" role="alert"></p>
+</section>
+
+<!-- ===================== JEU ===================== -->
+<section id="jeu">
+
+  <div class="ligne">
+    <div class="agglo titre"><span class="panonceau" id="avancement"></span><h1 class="plaque" id="titreJeu"></h1></div>
+    <div class="bloc nom">
+      <span id="cible"></span>
+      <span class="petit" id="manche"></span>
+      <svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M2 3l22 19" stroke="#000" stroke-width="5"/><path d="M36 32l-22-3 15-17z"/></svg>
+    </div>
+    <div class="bloc" id="blocChrono" hidden><span class="lecture">Temps restant : </span><span id="chronoTexte"></span></div>
+    <div class="bloc points">
+      <div><span id="scoreManche">0</span> <span id="titreManche">points en jeu</span></div>
+      <div class="petit" id="blocTotal">Total de la partie : <span id="scoreTotal">0</span></div>
+      <div class="telephone" id="essaisTelephone"></div>
+    </div>
+  </div>
+
+  <div class="plateau">
+    <div class="gauche">
+      <div id="zoneCarte">
+        <div id="map"></div>
+        <div id="mire" aria-hidden="true"></div>  <!-- au clavier : la touche Entrée clique ici -->
+        <button id="btnCouches" class="telephone couche clic" aria-expanded="false" aria-controls="couches">Couches</button>
+        <div id="couches"></div>  <!-- boutons pour afficher ou masquer les couches -->
+
+        <!-- score d'une commune, à gauche de la carte -->
+        <div id="finManche" hidden>
+          <button id="btnSuivant" class="bouton onglet clic"><img src="images/icone-sortie.svg" alt=""><span id="texteSuivant">Passer</span></button>
+          <div class="bloc score">
+            <div>
+              <h2 id="finTitre"></h2>
+              <p><span id="finPrecision"></span> points de précision</p>
+              <p><span id="finBonus"></span> bonus de vélocité</p>
+              <p id="ligneIndices"><span id="finIndices"></span> points d'indices</p>
+              <p class="total">Total : <span id="finTotal"></span> points</p>
+            </div>
+            <div class="signe"><img id="finPicto" alt=""><div class="texte" id="finCommentaire"></div></div>
+          </div>
+          <div id="victoire">L'Emplacement est<br>Tout à Fait Exact<b id="victoirePoints"></b></div>
+        </div>
+
+        <!-- à moins de 1 km : s'arrêter là ou viser la mairie -->
+        <div id="quasi" class="bloc" role="dialog" aria-labelledby="quasiTitre" hidden>
+          <h2 id="quasiTitre">Bravo !</h2>
+          <p>Vous êtes tout proche de l'emplacement recherché. Voulez-vous vous arrêter là en conservant votre score de <b id="quasiPoints"></b>, ou tenter de trouver la localisation exacte (la mairie du village) ?</p>
+          <button class="bouton clic" id="btnTerminer">M'arrêter là</button>
+          <button class="bouton clic" id="btnChercher">Chercher encore</button>
+        </div>
+
+        <!-- bilan de la partie, après la dernière commune -->
+        <div id="bilan" class="bloc" role="dialog" aria-labelledby="bilanTitre" hidden>
+          <div>
+            <h2 id="bilanTitre">Total des points</h2>
+            <p class="petit" id="bilanMode"></p>
+            <ol id="bilanLignes"></ol>
+            <p class="total">Total : <span id="bilanTotal"></span> points</p>
+          </div>
+          <div>
+            <button id="btnRejouer" class="bouton clic">Rejouer</button>
+            <button id="btnMenu" class="bouton clic">Changer de mode</button>
+            <div id="partageBilan" class="partage"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- les géo-repères se rangent ici, sous la carte -->
+      <div class="bloc" id="blocReperes">
+        <h2>Géo-repères</h2>
+        <button class="bouton clic telephone fermer" data-panneau="">Fermer</button>
+        <div id="reperes" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <aside class="bloc">
+      <button class="bouton clic telephone fermer" data-panneau="">Fermer</button>
+      <h2>Essais de retrouvage</h2>
+      <div class="total" id="clicsRestants"></div>
+      <ol id="historique" aria-live="polite"></ol>
+
+      <h2 id="titreIndices">Indices</h2>
+      <div id="indices"></div>
+      <ul id="infosIndices" class="lecture" aria-live="polite"></ul>  <!-- lu à voix haute, invisible à l'écran -->
+
+      <p id="resultat" aria-live="polite"></p>
+      <!-- commune du jour seulement -->
+      <div id="finDuJour" hidden>
+        <p id="prochaineCommune"></p>
+        <div id="partageJour" class="partage"></div>
+        <button id="btnNouveauJour" class="bouton clic" hidden>Jouer la nouvelle commune</button>
+        <button id="btnAutresModes" class="bouton clic">Jouer un autre mode</button>
+      </div>
+      <button id="btnAbandon" class="bouton arret clic"><i class="interdit"></i><span>S'arrêter là<small id="texteAbandon"></small></span></button>
+    </aside>
+  </div>
+
+  <!-- sur téléphone : la barre du bas -->
+  <div id="barre" class="telephone">
+    <button class="clic" data-panneau="indices">Indices</button>
+    <button id="btnValider" disabled>Valider</button>
+    <button class="clic" data-panneau="reperes" id="btnReperes">Géo-repères<em id="pastille" hidden></em></button>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer>
+  <button class="cartouche" data-ouvre="principes">Principes du jeu</button>
+  <button class="cartouche" data-ouvre="sources">Sources et données personnelles</button>
+  <a class="cartouche" id="lienContact" hidden>Nous écrire</a>
+</footer>
+
+<dialog id="principes" class="bloc" aria-labelledby="titrePrincipes">
+  <h2 id="titrePrincipes">Principes du jeu</h2>
+  <p>On vous donne le nom d'une petite commune de France. Cliquez sur la photo aérienne là où vous pensez trouver sa mairie. Sur téléphone, touchez la photo pour poser un repère, puis « Valider ».</p>
+  <p>Après chaque essai, une borne indique la distance qui vous sépare de la commune. Des géo-repères arrivent en cours de route : cours d'eau, route, village et parc naturel les plus proches.</p>
+  <h3>Les points</h3>
+  <p><mark>1 000 points</mark> à moins de 450 m de la mairie, avec un bonus de vélocité jusqu'à 500 points. À moins de 1 km, c'est presque ça : le bonus est acquis, et vous pouvez vous arrêter ou chercher l'emplacement exact. Sinon, votre essai le plus proche compte, jusqu'à 50 km. Les indices et la mise en surbrillance coûtent des points.</p>
+  <h3>La commune du jour</h3>
+  <p>La même pour tout le monde, elle change chaque jour à midi, heure de Paris. Les essais ne sont pas limités, mais il faut trouver la commune pour marquer des points, et le maximum baisse après le 8<sup>e</sup> essai. La région est offerte après 10 essais, la boussole après 15.</p>
+  <h3>Au clavier</h3>
+  <p>Placez-vous sur la carte avec la touche Tab, déplacez-la avec les flèches, zoomez avec + et −. La touche Entrée joue au centre de la carte.</p>
+  <button class="bouton clic" data-ferme>Fermer</button>
+</dialog>
+
+<dialog id="sources" class="bloc" aria-labelledby="titreSources">
+  <h2 id="titreSources">Sources et données personnelles</h2>
+  <h3>Photo aérienne et données</h3>
+  <p>Photo aérienne : IGN, BD ORTHO (Licence Ouverte 2.0).<br>Communes, mairies et régions : IGN, ADMIN EXPRESS.</p>
+  <p>Le label « Les Plus Beaux Villages de France » est cité comme repère. Ce jeu n'est pas lié à l'association qui le décerne.</p>
+  <h3>Outils</h3>
+  <p>Carte : <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>. Polices libres : Fustat, Albert Sans, Girassol et Hepta Slab.</p>
+  <h3>Vos données</h3>
+  <p>Ni compte, ni cookie, ni mesure d'audience. Votre partie du jour est gardée dans votre navigateur, sur votre appareil, et n'est envoyée nulle part. Les photos aériennes sont chargées depuis les serveurs de l'IGN, qui reçoivent donc votre adresse IP, comme pour toute image affichée sur le web.</p>
+  <button class="bouton clic" data-ferme>Fermer</button>
+</dialog>
+
+<dialog id="quitter" class="bloc" aria-labelledby="titreQuitter">
+  <h2 id="titreQuitter">Quitter la partie en cours ?</h2>
+  <p>Les points de cette partie seront perdus.</p>
+  <button class="bouton clic" data-ferme>Continuer la partie</button>
+  <button class="bouton clic" id="btnQuitter">Quitter la partie</button>
+</dialog>
+
+<!-- décompte avant une partie avec chrono -->
+<dialog id="annonce" aria-labelledby="annonceTitre">
+  <button class="bouton onglet clic" id="annonceSortie"><img src="images/icone-sortie.svg" alt="">Sortie</button>
+  <div class="cadre">
+    <img src="images/tout-droit.svg" alt="">
+    <div>
+      <h2 id="annonceTitre">Partie lancée dans <span id="annonceReste"></span></h2>
+      <p class="total" id="annonceMode"></p>
+      <p id="annonceRegles"></p>
+    </div>
+  </div>
+</dialog>
+
+<script src="leaflet/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="communes.js"></script>
+<script src="calendrier.js"></script>
+<script src="noms-villes.js"></script>
+<script src="traces/index.js"></script>
+<script src="traces/regions.js"></script>
+<script src="commun.js"></script>
+<script src="mobile.js"></script>
+<script src="reseaux.js"></script>
+<script src="jeu.js"></script>
+<script src="jour.js"></script>
+<script src="ecrans.js"></script>
+<script src="traces/loin.js"></script>
+
+</body>
+</html>

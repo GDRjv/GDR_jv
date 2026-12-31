@@ -1,0 +1,47 @@
+/* Les pages de texte : « Principes du jeu » et « Sources et données personnelles » */
+.page { width: min(1000px, calc(100% - 32px)); margin: 40px auto 0; padding: 32px 40px 40px; display: grid; grid-template-columns: minmax(0, 1fr) 44px; column-gap: 24px; }
+.texte { min-width: 0; font-weight: 500; font-size: 17px; line-height: 27px; }
+.page h1 { font-size: 28px; line-height: 36px; font-weight: 800; text-transform: uppercase; }
+.texte p, .texte ul, .texte table { margin: 12px 0 0; }
+.texte ul { padding-left: 22px; }
+.texte li { margin-top: 5px; }
+.texte a { color: inherit; }
+.texte b { font-weight: 800; }
+.texte h2.cartouche { width: fit-content; min-width: min(380px, 100%); margin-top: 0; }
+.texte h3 { margin-top: 24px; font-size: 18px; line-height: 24px; }
+.texte section { margin-top: 40px; scroll-margin-top: 24px; }
+.texte mark { background: var(--jaune); color: inherit; font-weight: 800; padding: 1px 6px; }
+.sommaire { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+.sommaire a { padding: 6px 14px; background: var(--blanc); border: var(--trait-fin) solid var(--encre); font-weight: 800; font-size: 15px; line-height: 20px; text-decoration: none; }
+/* à relire et à compléter : à enlever quand les textes sont définitifs */
+.a-completer { background: #ffe0de; border: 1px dashed var(--rouge); padding: 0 6px; font-size: 15px; }
+
+.texte table { width: 100%; border-collapse: collapse; font-size: 16px; line-height: 22px; }
+.texte th { background: var(--encre); color: var(--blanc); text-align: left; font-weight: 800; }
+.texte th, .texte td { padding: 8px 12px; border: var(--trait-fin) solid var(--encre); vertical-align: top; }
+.texte .etroit { width: auto; min-width: min(420px, 100%); }
+.texte .nombre { text-align: right; white-space: nowrap; }
+
+/* les flèches : partie précédente en haut du cadre, partie suivante en bas */
+.fleches { position: relative; }
+.fleches button { position: sticky; display: block; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.fleches button:first-child { top: 24px; }
+.fleches button:last-child { top: calc(100vh - 68px); }
+.fleches svg { display: block; margin: auto; }
+.fleches button:hover path { fill: var(--rouge); }
+
+@media (max-width: 620px) {
+  .page { width: calc(100% - 24px); margin-top: 12px; padding: 18px 16px 24px; grid-template-columns: minmax(0, 1fr); }
+  .fleches { display: none; }
+  .page h1 { font-size: 22px; line-height: 28px; }
+  .texte { font-size: 16px; line-height: 25px; }
+  .texte .cartouche { min-width: 0; width: 100%; font-size: 18px; }
+  #menuTelephone a { color: inherit; text-decoration: none; }
+  .sommaire { display: grid; }
+  .sommaire a { padding: 10px 14px; }
+  /* sur un écran étroit, chaque ligne des grands tableaux devient une fiche */
+  .fiches thead { display: none; }
+  .fiches tr { display: block; margin-bottom: 10px; border: var(--trait-fin) solid var(--encre); }
+  .fiches td { display: block; border: 0; padding: 4px 12px; }
+  .fiches td:first-child { background: var(--encre); color: var(--blanc); font-weight: 800; }
+}

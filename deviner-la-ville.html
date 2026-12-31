@@ -6,10 +6,11 @@
   <title>Deviner la ville - Le Devineur Retrouveur</title>
   <meta name="description" content="Devinez les villes de France sur la photo aérienne.">
 
-  <link rel="stylesheet" href="leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css">   <!-- commun aux deux jeux -->
-  <link rel="stylesheet" href="villes.css">  <!-- ce jeu seulement -->
-  <link rel="stylesheet" href="mobile.css">  <!-- la version téléphone -->
+  <!-- ?v=3 : à augmenter partout (3, 4...) à chaque mise en ligne, pour que les navigateurs prennent les nouveaux fichiers -->
+  <link rel="stylesheet" href="leaflet/leaflet.css?v=3">
+  <link rel="stylesheet" href="style.css?v=3">   <!-- commun aux deux jeux -->
+  <link rel="stylesheet" href="villes.css?v=3">  <!-- ce jeu seulement -->
+  <link rel="stylesheet" href="mobile.css?v=3">  <!-- la version téléphone -->
 </head>
 
 <body>
@@ -174,7 +175,7 @@
       <h2 id="titreIndices">Indices</h2>
       <div id="indices"></div>
       <p id="annonces" class="lecture" aria-live="polite"></p>  <!-- lu à voix haute, invisible à l'écran -->
-      <button id="btnAbandon" class="bouton arret clic"><i class="interdit"></i><span>S'arrêter là<small>Aucun point, ville suivante</small></span></button>
+      <button id="btnAbandon" class="bouton arret clic"><img class="interdit" src="images/arret.svg" alt=""><span>S'arrêter là<small>Aucun point, ville suivante</small></span></button>
     </aside>
   </div>
 
@@ -261,12 +262,12 @@
 <!-- traverse l'écran quand une ville rapporte 1 000 points -->
 <div id="millePoints" aria-hidden="true" hidden><img src="images/mille-points.svg" alt=""><b>1 000 points</b></div>
 
-<script src="leaflet/leaflet.js"></script>
-<script src="data.js"></script>
-<script src="alias.js"></script>
-<script src="commun.js"></script>
-<script src="mobile.js"></script>
-<script src="villes.js"></script>
+<script src="leaflet/leaflet.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="alias.js?v=3"></script>
+<script src="commun.js?v=3"></script>
+<script src="mobile.js?v=3"></script>
+<script src="villes.js?v=3"></script>
 
 </body>
 </html>

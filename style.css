@@ -96,7 +96,7 @@ button.cartouche:hover, a.cartouche:hover, .cartouche:focus-visible { background
 }
 .bouton small { display: block; font-size: 14px; line-height: 17px; font-weight: 600; text-transform: none; }
 .bouton.arret { width: 100%; padding: 4px 10px; border-width: var(--trait-fin); justify-content: flex-start; text-align: left; }
-.interdit { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--blanc); border: 7px solid var(--rouge); box-shadow: 0 0 0 1px var(--encre); }
+.interdit { flex: none; width: 44px; height: 44px; }
 /* « Passer » et « Bilan » : posés sur le bloc du score */
 .bouton.onglet { min-height: 44px; border-bottom: 0; border-radius: 14px 14px 0 0; font-size: 20px; line-height: 26px; }
 .bouton.onglet img { width: 31px; height: 26px; }

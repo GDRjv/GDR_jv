@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Principes du jeu · Le Devineur Retrouveur</title>
+  <meta name="description" content="Les règles du Devineur Retrouveur : deviner la ville, retrouver la commune et la commune du jour.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=3">
+  <link rel="stylesheet" href="pages.css?v=3">  <!-- les pages de texte seulement -->
+</head>
+
+<body>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="tete">
+  <a class="agglo" href="index.html#modes"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Retrouver la<br>commune</span></a>
+  <a class="logo" href="index.html" aria-label="Le Devineur Retrouveur, retour à la commune du jour">
+    <svg width="214" height="103" viewBox="0 0 304 146" aria-hidden="true"><g font-family="Fustat" font-weight="800" fill="var(--encre)"><path d="M145 14h14v132h-14z" fill="var(--poteau)"/><rect x="129" y="2" width="46" height="24" rx="6" fill="var(--jaune)" stroke="var(--encre)" stroke-width="3"/><text x="152" y="20" text-anchor="middle" font-size="16">LE</text><path d="M24.0 42.0Q24 34 32.0 34.0L259.0 34.0Q268 34 275.3 39.3L292.4 51.9Q298 56.0 292.4 60.1L275.3 72.7Q268 78 259.0 78.0L32.0 78.0Q24 78 24.0 70.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 43.0Q28 38 33.0 38.0L254.0 38.0Q261 38 266.6 42.2L281.0 53.0Q285 56.0 281.0 59.0L266.6 69.8Q261 74 254.0 74.0L33.0 74.0Q28 74 28.0 69.0Z" fill="var(--blanc)"/><path d="M280.0 94.0Q280 86 272.0 86.0L45.0 86.0Q36 86 28.7 91.3L11.6 103.9Q6 108.0 11.6 112.1L28.7 124.7Q36 130 45.0 130.0L272.0 130.0Q280 130 280.0 122.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 95.0Q276 90 271.0 90.0L50.0 90.0Q43 90 37.4 94.2L23.0 105.0Q19 108.0 23.0 111.0L37.4 121.8Q43 126 50.0 126.0L271.0 126.0Q276 126 276.0 121.0Z" fill="var(--blanc)"/><text x="40" y="64" text-anchor="start" font-size="23">DEVINEUR</text><text x="264" y="116" text-anchor="end" font-size="23">RETROUVEUR</text></g></svg>
+  </a>
+  <a class="agglo" href="deviner-la-ville.html"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Deviner<br>la ville</span></a>
+  <button class="telephone clic" id="btnMenuTelephone" aria-label="Menu" aria-expanded="false" aria-controls="menuTelephone"><i></i><i></i><i></i></button>
+</header>
+<nav id="menuTelephone" class="telephone" hidden>
+  <a class="plaque" href="index.html">La commune du jour</a>
+  <a class="plaque" href="index.html#modes">Retrouver la commune</a>
+  <a class="plaque" href="deviner-la-ville.html">Deviner la ville</a>
+</nav>
+
+<!-- ===================== TEXTE ===================== -->
+<main>
+<div class="bloc page">
+  <div class="texte">
+    <h1>Principes du jeu</h1>
+    <p>Le Devineur Retrouveur réunit deux jeux de géographie sur photo aérienne : reconnaître une ville vue du ciel, ou retrouver une petite commune sur la carte de France. <span class="a-completer">Introduction à écrire</span></p>
+    <nav class="sommaire" aria-label="Sommaire">
+      <a class="clic" href="#devineur">Principes du devineur</a>
+      <a class="clic" href="#retrouveur">Principes du retrouveur</a>
+      <a class="clic" href="#commune-du-jour">Principes de la commune du jour</a>
+      <a class="clic" href="#jouer">Jouer au clavier ou au téléphone</a>
+    </nav>
+
+    <section id="devineur">
+      <h2 class="cartouche">Principes du devineur</h2>
+      <p>Une photo aérienne s'affiche : à vous de reconnaître la ville. Vous choisissez parmi 4 noms (QCM) ou vous écrivez la réponse.</p>
+      <h3>Les modes</h3>
+      <ul>
+        <li><b>Express grandes villes</b> : 5 grandes villes, 20 secondes chacune, en QCM.</li>
+        <li><b>Pro des agglos</b> : 5 villes grandes ou moyennes, 1 minute chacune, en réponse ouverte.</li>
+        <li><b>Le tour de France des villes et villages étapes</b> : 5 villes moyennes ou petites, 40 secondes chacune, en QCM.</li>
+        <li><b>Paramètres personnalisés</b> : vous choisissez la taille des villes, la région, le chrono et le nombre de villes.</li>
+      </ul>
+      <h3>Les points</h3>
+      <p><mark>1 000 points</mark> si vous trouvez du premier coup.</p>
+      <ul>
+        <li><b>En QCM</b> : 2 essais. Une erreur coûte 500 points.</li>
+        <li><b>En réponse ouverte</b> : 4 essais. Les erreurs coûtent 100, 150, puis 200 points.</li>
+      </ul>
+      <h3>Les aides</h3>
+      <table class="etroit">
+        <thead><tr><th>Aide</th><th>Coût</th></tr></thead>
+        <tbody>
+          <tr><td>Région (réponse ouverte)</td><td class="nombre">20 % des points en jeu</td></tr>
+          <tr><td>Département (réponse ouverte)</td><td class="nombre">20 %</td></tr>
+          <tr><td>Chaque nouveau niveau de zoom</td><td class="nombre">10 %</td></tr>
+          <tr><td>Pause, 1 fois par ville</td><td class="nombre">10 %</td></tr>
+        </tbody>
+      </table>
+      <h3>Les tailles de villes</h3>
+      <ul>
+        <li><b>Grandes villes</b> : agglomérations de 150 000 habitants et plus.</li>
+        <li><b>Villes intermédiaires</b> : de 30 000 à 150 000 habitants.</li>
+        <li><b>Bourgs et petites villes</b> : moins de 30 000 habitants.</li>
+        <li><b>Banlieue</b> : les communes les plus peuplées autour des grandes villes.</li>
+      </ul>
+    </section>
+
+    <section id="retrouveur">
+      <h2 class="cartouche">Principes du retrouveur</h2>
+      <p>On vous donne le nom d'une petite commune. Cliquez sur la photo aérienne, au plus près de sa mairie. Après chaque essai, une borne indique la distance qui vous en sépare.</p>
+      <h3>Les modes</h3>
+      <table class="fiches">
+        <thead><tr><th>Mode</th><th>Difficulté</th><th>Une partie de 5 communes</th></tr></thead>
+        <tbody>
+          <tr><td>Itinéraire touristique</td><td>Entraînement</td><td>300 à 1 000 habitants, 4 minutes et 8 essais par commune, noms affichés</td></tr>
+          <tr><td>Route panoramique</td><td>Standard</td><td>Moins de 1 000 habitants, 4 minutes et 8 essais</td></tr>
+          <tr><td>Voirie communale</td><td>Joueurs avancés</td><td>Moins de 1 000 habitants, 3 minutes et 7 essais, sans aucun nom</td></tr>
+          <tr><td>Chaussée déformée</td><td>Pro des ruralités</td><td>Moins de 300 habitants, 2 minutes et 4 essais, 2 géo-repères seulement</td></tr>
+          <tr><td>Mode régional</td><td>Standard</td><td>Dans la région de votre choix, 8 essais, sans chrono</td></tr>
+          <tr><td>Paramètres personnalisés</td><td>Au choix</td><td>Vous réglez tout</td></tr>
+        </tbody>
+      </table>
+      <h3>Les points</h3>
+      <p><mark>1 000 points</mark> à moins de 450 m de la mairie. Ensuite, plus vous êtes loin, moins vous marquez. Seul votre essai le plus proche compte.</p>
+      <table class="etroit">
+        <thead><tr><th>Distance de la mairie</th><th>Points</th></tr></thead>
+        <tbody>
+          <tr><td>1 km</td><td class="nombre">998</td></tr>
+          <tr><td>2 km</td><td class="nombre">919</td></tr>
+          <tr><td>5 km</td><td class="nombre">710</td></tr>
+          <tr><td>10 km</td><td class="nombre">443</td></tr>
+          <tr><td>20 km</td><td class="nombre">140</td></tr>
+          <tr><td>30 km</td><td class="nombre">28</td></tr>
+          <tr><td>50 km</td><td class="nombre">0</td></tr>
+        </tbody>
+      </table>
+      <p>Une commune trouvée à moins de 1 km rapporte aussi un <b>bonus de vélocité</b> : 500 points au premier essai, puis de moins en moins.</p>
+      <h3>Les géo-repères</h3>
+      <p>Au fil des essais, le jeu révèle, dans la plupart des modes, ce qui se trouve près de la commune : un cours d'eau après l'essai 2, une route après l'essai 4, un des Plus Beaux Villages de France après l'essai 5, un parc naturel après l'essai 6.</p>
+      <h3>Les aides</h3>
+      <table class="etroit">
+        <thead><tr><th>Aide</th><th>Coût en points</th></tr></thead>
+        <tbody>
+          <tr><td>Population</td><td class="nombre">50</td></tr>
+          <tr><td>Région</td><td class="nombre">100</td></tr>
+          <tr><td>Communes voisines</td><td class="nombre">100</td></tr>
+          <tr><td>Département</td><td class="nombre">200</td></tr>
+          <tr><td>Boussole, après 1 essai</td><td class="nombre">200</td></tr>
+          <tr><td>Ville proche</td><td class="nombre">250</td></tr>
+          <tr><td>Surbrillance d'un cours d'eau ou d'une route</td><td class="nombre">50</td></tr>
+          <tr><td>Surbrillance d'un village ou d'un parc</td><td class="nombre">100</td></tr>
+        </tbody>
+      </table>
+      <p>La boussole et la surbrillance sont gratuites en Itinéraire touristique.</p>
+      <h3>Les communes de même nom</h3>
+      <p>Une commune qui partage son nom avec une autre n'est jamais tirée au sort : il n'y a donc pas de piège.</p>
+    </section>
+
+    <section id="commune-du-jour">
+      <h2 class="cartouche">Principes de la commune du jour</h2>
+      <p>Tout le monde cherche la même commune. Une nouvelle arrive chaque jour à midi, heure de Paris. Les règles sont celles du retrouveur, à quelques différences près.</p>
+      <ul>
+        <li><b>Essais sans limite</b>, et sans chrono.</li>
+        <li><b>Il faut trouver</b>, à moins de 1 km, pour marquer des points.</li>
+        <li><b>2 coups de pouce</b> : la région est offerte après 10 essais, la boussole après 15.</li>
+        <li><b>Au moins 50 points</b> pour une commune trouvée, même avec beaucoup d'aides.</li>
+      </ul>
+      <p>Le maximum de points baisse avec le nombre d'essais :</p>
+      <table class="etroit">
+        <thead><tr><th>Commune trouvée</th><th>Maximum</th></tr></thead>
+        <tbody>
+          <tr><td>jusqu'à l'essai 8</td><td class="nombre">1 000, plus le bonus</td></tr>
+          <tr><td>aux essais 9 et 10</td><td class="nombre">800</td></tr>
+          <tr><td>aux essais 11 et 12</td><td class="nombre">700</td></tr>
+          <tr><td>aux essais 13 à 15</td><td class="nombre">500</td></tr>
+          <tr><td>aux essais 16 à 20</td><td class="nombre">250</td></tr>
+          <tr><td>aux essais 21 à 25</td><td class="nombre">100</td></tr>
+          <tr><td>ensuite</td><td class="nombre">50</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="jouer">
+      <h2 class="cartouche">Jouer au clavier ou au téléphone</h2>
+      <ul>
+        <li><b>Au clavier</b> : allez sur la carte avec la touche Tab, déplacez-la avec les flèches, zoomez avec + et −. La touche Entrée joue au centre de la carte.</li>
+        <li><b>Au téléphone</b> : touchez la photo pour poser un repère, déplacez-le si besoin, puis appuyez sur « Valider ».</li>
+      </ul>
+    </section>
+  </div>
+  <div class="fleches">
+    <button id="partiePrecedente" aria-label="Partie précédente"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0l18 32H0z"/></svg></button>
+    <button id="partieSuivante" aria-label="Partie suivante"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 32L36 0H0z"/></svg></button>
+  </div>
+</div>
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer>
+  <a class="cartouche" href="principes.html">Principes du jeu</a>
+  <a class="cartouche" href="sources.html">Sources et données personnelles</a>
+</footer>
+
+<script src="pages.js?v=3"></script>
+</body>
+</html>

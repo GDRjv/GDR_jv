@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sources et données personnelles · Le Devineur Retrouveur</title>
+  <meta name="description" content="Les données, les outils et les mentions légales du Devineur Retrouveur.">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=3">
+  <link rel="stylesheet" href="pages.css?v=3">  <!-- les pages de texte seulement -->
+</head>
+
+<body>
+
+<!-- ===================== EN-TÊTE ===================== -->
+<header class="tete">
+  <a class="agglo" href="index.html#modes"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Retrouver la<br>commune</span></a>
+  <a class="logo" href="index.html" aria-label="Le Devineur Retrouveur, retour à la commune du jour">
+    <svg width="214" height="103" viewBox="0 0 304 146" aria-hidden="true"><g font-family="Fustat" font-weight="800" fill="var(--encre)"><path d="M145 14h14v132h-14z" fill="var(--poteau)"/><rect x="129" y="2" width="46" height="24" rx="6" fill="var(--jaune)" stroke="var(--encre)" stroke-width="3"/><text x="152" y="20" text-anchor="middle" font-size="16">LE</text><path d="M24.0 42.0Q24 34 32.0 34.0L259.0 34.0Q268 34 275.3 39.3L292.4 51.9Q298 56.0 292.4 60.1L275.3 72.7Q268 78 259.0 78.0L32.0 78.0Q24 78 24.0 70.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M28.0 43.0Q28 38 33.0 38.0L254.0 38.0Q261 38 266.6 42.2L281.0 53.0Q285 56.0 281.0 59.0L266.6 69.8Q261 74 254.0 74.0L33.0 74.0Q28 74 28.0 69.0Z" fill="var(--blanc)"/><path d="M280.0 94.0Q280 86 272.0 86.0L45.0 86.0Q36 86 28.7 91.3L11.6 103.9Q6 108.0 11.6 112.1L28.7 124.7Q36 130 45.0 130.0L272.0 130.0Q280 130 280.0 122.0Z" fill="var(--encre)" stroke="var(--blanc)" stroke-width="7" stroke-linejoin="round" style="paint-order:stroke"/><path d="M276.0 95.0Q276 90 271.0 90.0L50.0 90.0Q43 90 37.4 94.2L23.0 105.0Q19 108.0 23.0 111.0L37.4 121.8Q43 126 50.0 126.0L271.0 126.0Q276 126 276.0 121.0Z" fill="var(--blanc)"/><text x="40" y="64" text-anchor="start" font-size="23">DEVINEUR</text><text x="264" y="116" text-anchor="end" font-size="23">RETROUVEUR</text></g></svg>
+  </a>
+  <a class="agglo" href="deviner-la-ville.html"><span class="panonceau" aria-hidden="true">?</span><span class="plaque">Deviner<br>la ville</span></a>
+  <button class="telephone clic" id="btnMenuTelephone" aria-label="Menu" aria-expanded="false" aria-controls="menuTelephone"><i></i><i></i><i></i></button>
+</header>
+<nav id="menuTelephone" class="telephone" hidden>
+  <a class="plaque" href="index.html">La commune du jour</a>
+  <a class="plaque" href="index.html#modes">Retrouver la commune</a>
+  <a class="plaque" href="deviner-la-ville.html">Deviner la ville</a>
+</nav>
+
+<!-- ===================== TEXTE ===================== -->
+<main>
+<div class="bloc page">
+  <div class="texte">
+    <h1>Sources et données personnelles</h1>
+    <p>D'où viennent les photos et les données du jeu, et ce que deviennent les vôtres.</p>
+    <nav class="sommaire" aria-label="Sommaire">
+      <a class="clic" href="#donnees">Les données</a>
+      <a class="clic" href="#modifications">Ce qui a été modifié</a>
+      <a class="clic" href="#outils">Outils et polices</a>
+      <a class="clic" href="#donnees-personnelles">Données personnelles</a>
+      <a class="clic" href="#mentions">Mentions légales et contact</a>
+    </nav>
+
+    <section id="donnees">
+      <h2 class="cartouche">Les données</h2>
+      <table class="fiches">
+        <thead><tr><th>Dans le jeu</th><th>Source</th><th>Version et lien</th></tr></thead>
+        <tbody>
+          <tr><td>Photos aériennes</td><td>IGN, BD ORTHO</td><td><a href="https://www.data.gouv.fr/datasets/bd-ortho-r" target="_blank" rel="noopener">Fiche sur data.gouv.fr</a> <span class="a-completer">date</span></td></tr>
+          <tr><td>Mairies, régions et frontières</td><td>IGN, ADMIN EXPRESS</td><td>Mairies : octobre 2026 <span class="a-completer">date des régions, lien</span></td></tr>
+          <tr><td>Routes</td><td>IGN, base routes</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+          <tr><td>Cours d'eau</td><td>TOPAGE</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+          <tr><td>Parcs naturels</td><td>IGN, flux vecteur</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+          <tr><td>Plus Beaux Villages de France</td><td>Fichier de l'association, sur data.gouv.fr</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+          <tr><td>Populations des communes</td><td>Insee</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+          <tr><td>Villes et tailles d'agglomération</td><td>Insee, aires d'attraction des villes</td><td><span class="a-completer">nom exact, date, lien</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="modifications">
+      <h2 class="cartouche">Ce qui a été modifié</h2>
+      <p>Les tracés des cours d'eau, des routes et des limites ont été simplifiés pour s'afficher vite. Les communes qui partagent leur nom avec une autre ont été écartées, et les noms des parcs ont été harmonisés.</p>
+      <p>Ni l'IGN, ni l'Insee, ni l'association Les Plus Beaux Villages de France n'ont validé ce jeu, qui n'est pas lié à eux.</p>
+    </section>
+
+    <section id="outils">
+      <h2 class="cartouche">Outils et polices</h2>
+      <ul>
+        <li><b>Carte</b> : <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>.</li>
+        <li><b>Polices libres</b> : Fustat, Albert Sans, Girassol et Hepta Slab.</li>
+        <li><b>Pictos et design</b> : <span class="a-completer">à compléter</span></li>
+      </ul>
+    </section>
+
+    <section id="donnees-personnelles">
+      <h2 class="cartouche">Données personnelles</h2>
+      <ul>
+        <li>Pas de compte, pas de cookie, pas de mesure d'audience.</li>
+        <li>Votre partie du jour est gardée dans votre navigateur, sur votre appareil. Elle n'est envoyée nulle part.</li>
+        <li>Les photos aériennes viennent des serveurs de l'IGN, qui reçoivent donc votre adresse IP.</li>
+        <li>Le site est hébergé par GitHub, qui <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" target="_blank" rel="noopener">enregistre l'adresse IP des visiteurs</a> pour des raisons de sécurité.</li>
+      </ul>
+    </section>
+
+    <section id="mentions">
+      <h2 class="cartouche">Mentions légales et contact</h2>
+      <ul>
+        <li><b>Éditeur du site</b> : <span class="a-completer">nom, ou choix de l'anonymat</span></li>
+        <li><b>Hébergeur</b> : GitHub Pages, service de GitHub, Inc. <span class="a-completer">adresse</span></li>
+        <li><b>Contact</b> : <span class="a-completer">adresse ou formulaire</span></li>
+      </ul>
+    </section>
+  </div>
+  <div class="fleches">
+    <button id="partiePrecedente" aria-label="Partie précédente"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 0l18 32H0z"/></svg></button>
+    <button id="partieSuivante" aria-label="Partie suivante"><svg width="36" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M18 32L36 0H0z"/></svg></button>
+  </div>
+</div>
+</main>
+
+<!-- ===================== PIED DE PAGE ===================== -->
+<footer>
+  <a class="cartouche" href="principes.html">Principes du jeu</a>
+  <a class="cartouche" href="sources.html">Sources et données personnelles</a>
+</footer>
+
+<script src="pages.js?v=3"></script>
+</body>
+</html>

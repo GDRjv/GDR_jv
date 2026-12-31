@@ -7,9 +7,10 @@
   <meta name="description" content="Retrouvez de petites communes de France sur la photo aérienne. Une nouvelle commune chaque jour à midi.">
 
   <!-- Leaflet 1.9.4, copié dans le dossier « leaflet » -->
-  <link rel="stylesheet" href="leaflet/leaflet.css">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="mobile.css">  <!-- la version téléphone -->
+  <!-- ?v=3 : à augmenter partout (3, 4...) à chaque mise en ligne, pour que les navigateurs prennent les nouveaux fichiers -->
+  <link rel="stylesheet" href="leaflet/leaflet.css?v=3">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="mobile.css?v=3">  <!-- la version téléphone -->
 </head>
 
 <body>
@@ -217,7 +218,7 @@
         <button id="btnNouveauJour" class="bouton clic" hidden>Jouer la nouvelle commune</button>
         <button id="btnAutresModes" class="bouton clic">Jouer un autre mode</button>
       </div>
-      <button id="btnAbandon" class="bouton arret clic"><i class="interdit"></i><span>S'arrêter là<small id="texteAbandon"></small></span></button>
+      <button id="btnAbandon" class="bouton arret clic"><img class="interdit" src="images/arret.svg" alt=""><span>S'arrêter là<small id="texteAbandon"></small></span></button>
     </aside>
   </div>
 
@@ -286,20 +287,20 @@
   </div>
 </dialog>
 
-<script src="leaflet/leaflet.js"></script>
-<script src="data.js"></script>
-<script src="communes.js"></script>
-<script src="calendrier.js"></script>
-<script src="noms-villes.js"></script>
-<script src="traces/index.js"></script>
-<script src="traces/regions.js"></script>
-<script src="commun.js"></script>
-<script src="mobile.js"></script>
-<script src="reseaux.js"></script>
-<script src="jeu.js"></script>
-<script src="jour.js"></script>
-<script src="ecrans.js"></script>
-<script src="traces/loin.js"></script>
+<script src="leaflet/leaflet.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="communes.js?v=3"></script>
+<script src="calendrier.js?v=3"></script>
+<script src="noms-villes.js?v=3"></script>
+<script src="traces/index.js?v=3"></script>
+<script src="traces/regions.js?v=3"></script>
+<script src="commun.js?v=3"></script>
+<script src="mobile.js?v=3"></script>
+<script src="reseaux.js?v=3"></script>
+<script src="jeu.js?v=3"></script>
+<script src="jour.js?v=3"></script>
+<script src="ecrans.js?v=3"></script>
+<script src="traces/loin.js?v=3"></script>
 
 </body>
 </html>

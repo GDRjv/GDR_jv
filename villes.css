@@ -30,8 +30,11 @@
 .lancer.urbain:hover, .lancer.urbain:focus-visible { background-color: #106430; }
 .lancer.urbain img { flex: none; width: 76px; height: 76px; padding: 10px; background: var(--bleu); border: 3px solid var(--blanc); }
 .lancer.urbain span { padding: 0; font: 800 24px/30px "Fustat", system-ui, sans-serif; text-transform: uppercase; -webkit-text-stroke: 0; }
-#placesVilles { grid-column: 1 / -1; justify-self: center; text-align: center; background: var(--blanc); padding: 2px 12px; }
-#placesVilles:empty { display: none; }
+/* « Seulement 6 villes dans votre sélection » */
+#peuDeVilles { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px 18px; padding: 16px 24px 18px; background: var(--jaune); border-radius: var(--rayon-panneau); }
+#peuDeVilles img { width: 100px; }
+#peuDeVilles b { font-weight: 800; font-size: 24px; line-height: 32px; text-transform: uppercase; text-wrap: balance; }
+#peuDeVilles p { grid-column: 1 / -1; }
 
 /* ---------- ÉCRAN DE JEU ---------- */
 #jeu { --reponse: 196px; }

@@ -8,11 +8,11 @@
 // Catégories : Agglo_150 (grandes villes), Agglo_30 (intermédiaires), Agglo_15 (bourgs et petites villes), PB (banlieue)
 const MODES = {
   express: { nom: "Express grandes villes", categories: ["Agglo_150"], mode: "qcm", chrono: 20, nbManches: 5,
-    regles: ["Grandes villes", "5 villes de 20 secondes", "Quatre choix (QCM)"] },
+    regles: ["Grandes villes", "5 villes de 20 secondes", "4 choix (QCM)"] },
   pro: { nom: "Pro des agglos", categories: ["Agglo_150", "Agglo_30"], mode: "classique", chrono: 60, nbManches: 5,
     regles: ["Villes grandes et moyennes", "5 villes de 1 minute", "Réponses ouvertes"] },
   etapes: { nom: "Le tour de France des villes et villages étapes", categories: ["Agglo_30", "Agglo_15"], mode: "qcm", chrono: 40, nbManches: 5,
-    regles: ["Villes moyennes et petites", "5 villes de 40 secondes", "Quatre choix (QCM)"] }
+    regles: ["Villes moyennes et petites", "5 villes de 40 secondes", "4 choix (QCM)"] }
 };
 
 const POINTS_DEPART = 1000;
@@ -138,9 +138,16 @@ function majNbVilles() {
   for (const o of choix.options) o.disabled = Number(o.value) > dispo;
   const possibles = [...choix.options].filter(o => !o.disabled);
   if (choix.selectedOptions[0].disabled && possibles.length) choix.value = possibles[possibles.length - 1].value;
-  $("placesVilles").textContent = !c.categories.length || possibles.length === choix.options.length ? ""
-    : (dispo ? pluriel(dispo, "ville") : "Aucune ville") + " avec ces réglages."
-      + (c.categories.includes("Agglo_15") ? "" : " Ajoutez les bourgs et petites villes pour en avoir plus.");
+
+  // le panneau « Seulement 6 villes dans votre sélection »
+  const peu = c.categories.length > 0 && possibles.length < choix.options.length;
+  $("peuDeVilles").hidden = !peu;
+  if (!peu) return;
+  $("titrePeuDeVilles").textContent = (dispo ? "Seulement " + pluriel(dispo, "ville") : "Aucune ville") + " dans votre sélection";
+  const toutCoche = choisirVilles({ ...c, categories: Object.values(CASES) }).length === dispo;   // rien à gagner avec les autres cases
+  $("textePeuDeVilles").textContent = toutCoche
+    ? "Vous pouvez choisir une autre région pour augmenter le nombre de villes en jeu."
+    : "Vous pouvez sélectionner d'autres catégories d'agglomération pour augmenter le nombre de villes en jeu.";
 }
 $("perso").addEventListener("change", e => {
   // une région seule a peu de grandes villes : on ajoute les villes intermédiaires
@@ -248,9 +255,10 @@ function nouvelleVille() {
   afficherEssais();
   afficherIndices();
 
-  // avec un chrono, un panneau annonce la partie avant la première ville
-  if (config.chrono && manche === 1) {
-    preparerChrono();
+  // un panneau annonce la partie avant la première ville
+  if (manche === 1) {
+    $("blocChrono").hidden = !config.chrono;
+    if (config.chrono) preparerChrono();
     annoncerPartie(config.nom, reglesDuMode(), commencerVille, () => transition(quitterPartie));
   } else commencerVille();
 }
@@ -261,8 +269,10 @@ function commencerVille() {
 // Le curseur va dans la réponse ; sur téléphone, non : le clavier cacherait la photo
 function ecrireReponse() { if (!surTelephone()) $("answer").focus({ preventScroll: true }); }
 function reglesDuMode() {
-  return config.regles || [pluriel(config.nbManches, "ville"), config.chrono === 60 ? "1 minute par ville" : config.chrono + " secondes par ville",
-    config.mode === "qcm" ? "Quatre choix (QCM)" : "Réponses ouvertes"];
+  if (config.regles) return config.regles;
+  const regles = [pluriel(config.nbManches, "ville") + " " + texteChrono(config.chrono), config.mode === "qcm" ? "4 choix (QCM)" : "Réponses ouvertes"];
+  if (config.region) regles.unshift("Région : " + nomRegion(config.region));
+  return regles;
 }
 
 // =====================================================================

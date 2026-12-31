@@ -50,12 +50,6 @@
       </select>
     </div>
   </div>
-  <div id="regional" hidden>
-    <button class="lancer clic" id="btnRegional">
-      <span>Lancer le<br>retrouvage</span>
-      <svg viewBox="0 0 100 86" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h100v86H0l98-43z"/></svg>
-    </button>
-  </div>
 
   <button class="mode clic perso" id="btnPerso" aria-expanded="false" aria-controls="perso">
     <img class="bis" src="images/itineraire-bis.svg" alt=""><b>Paramètres personnalisés</b>
@@ -234,6 +228,8 @@
     <button class="clic" data-panneau="reperes" id="btnReperes">Géo-repères<em id="pastille" hidden></em></button>
   </div>
 </section>
+<!-- en venant de « Deviner la ville » (index.html#modes), le choix du mode est là dès le premier affichage -->
+<script>if (location.hash === "#modes") { document.getElementById("jeu").hidden = true; document.getElementById("menu").hidden = false; }</script>
 
 </main>
 
@@ -276,7 +272,7 @@
   <button class="bouton clic" id="btnQuitter">Quitter la partie</button>
 </dialog>
 
-<!-- décompte avant une partie avec chrono -->
+<!-- décompte avant une partie -->
 <dialog id="annonce" aria-labelledby="annonceTitre">
   <button class="bouton onglet clic" id="annonceSortie"><img src="images/icone-sortie.svg" alt="">Sortie</button>
   <div class="cadre">
@@ -285,6 +281,7 @@
       <h2 id="annonceTitre">Partie lancée dans <span id="annonceReste"></span></h2>
       <p class="total" id="annonceMode"></p>
       <p id="annonceRegles"></p>
+      <button class="bouton clic" id="annonceCommencer" autofocus>Commencer</button>
     </div>
   </div>
 </dialog>

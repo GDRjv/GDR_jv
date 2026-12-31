@@ -33,12 +33,12 @@ const MODES = {
   },
   standard: {
     nom: "Route panoramique", titre: "Route/panoramique", niveau: "Standard", image: "images/mode-route-panoramique.svg",
-    regles: ["Communes de moins de 1 000 habitants", "5 communes sans chrono", "8 essais par commune", "Fond de carte progressif"],
+    regles: ["Communes de moins de 1 000 habitants", "5 communes de 4 minutes", "8 essais par commune", "Fond de carte progressif"],
     clics: 8, popMin: 0, popMax: 1000, couches: "progressif", libelles: "villes", limites: true, reperes: 4,
-    surbrillance: "payante", boussole: "payante", chrono: 0
+    surbrillance: "payante", boussole: "payante", chrono: 240
   },
   regional: {
-    nom: "Mode régional",   // comme la Route panoramique, dans une région choisie
+    nom: "Mode régional",   // comme la Route panoramique, dans une région choisie et sans chrono
     clics: 8, popMin: 0, popMax: 1000, couches: "progressif", libelles: "villes", limites: true, reperes: 4,
     surbrillance: "payante", boussole: "payante", chrono: 0
   },
@@ -58,7 +58,7 @@ const MODES = {
 
 // ----- La commune du jour (voir jour.js et calendrier.js) -----
 const JOUR = {
-  ...MODES.standard, nom: "Commune du jour", jour: true,
+  ...MODES.standard, nom: "Commune du jour", jour: true, chrono: 0,
   clics: Infinity                   // on cherche jusqu'à trouver
 };
 const PREMIER_JOUR = "2026-12-27";  // date de la commune n° 1 : à régler le jour de la mise en ligne
@@ -105,7 +105,8 @@ const PICTOS_SCORE = [
   [1000, "images/score-1000.svg",  "A mis une vitesse", "🟩"],
   [750,  "images/score-750.svg",   "Route prioritaire", "🟦"],
   [450,  "images/score-450.svg",   "Chemin de traverse", "🟨"],
-  [0,    "images/score-moins.svg", "Piste gravillonneuse", "🟥"]
+  // (\u00ad : le mot peut être coupé ici, avec un tiret, si la place manque)
+  [0,    "images/score-moins.svg", "Piste gravil\u00adlonneuse", "🟥"]
 ];
 
 // Communes dont le nom existe ailleurs en France (Saint-Aubin, Le Pin...) :
@@ -129,6 +130,7 @@ const CLICS_REPERES = {
   8:  { 4: [2, 4, 5, 6], 2: [2, 4] },
   12: { 4: [2, 4, 6, 8], 2: [2, 5] }
 };
+const ECHELLE_PX = 170;             // longueur maximale de l'échelle sur la carte, en pixels
 const DUREE_PANNEAU_MS = 4000;      // temps d'affichage du panneau sur la carte
 
 // ----- Les couches et les noms sur la photo -----
@@ -215,8 +217,14 @@ for (const id in MODES) {
   $("modes").appendChild(carte);
 }
 
-$("regionMode").addEventListener("change", () => { $("regional").hidden = !$("regionMode").value; });
-$("btnRegional").addEventListener("click", () => lancerPartie("regional"));
+// choisir une région lance la partie. Avec les flèches du clavier, la liste défile : on attend que le choix soit fait
+let attenteRegion = 0, delaiRegion = null;
+$("regionMode").addEventListener("pointerdown", () => { attenteRegion = 0; });
+$("regionMode").addEventListener("keydown", () => { attenteRegion = 1500; });
+$("regionMode").addEventListener("change", () => {
+  clearTimeout(delaiRegion);
+  delaiRegion = setTimeout(() => { if ($("regionMode").value && !$("menu").hidden) lancerPartie("regional"); }, attenteRegion);
+});
 $("btnPerso").addEventListener("click", () => {
   $("perso").hidden = !$("perso").hidden;
   $("btnPerso").setAttribute("aria-expanded", !$("perso").hidden);
@@ -299,6 +307,7 @@ function initMap() {
   ajouterPhoto(map);   // voir commun.js
 
   initReseaux(); // couches et noms, voir reseaux.js
+  ajouterEchelle(map);
 
   coucheJeu = L.layerGroup().addTo(map);
   map.on("click", e => surTelephone() ? viser(e.latlng) : cliquer(e.latlng.lat, e.latlng.lng));
@@ -318,6 +327,38 @@ function initMap() {
 
   // la carte est créée alors que la section était cachée : on recalcule sa taille
   setTimeout(() => map.invalidateSize(), 0);
+}
+
+// L'échelle, en bas à droite : la barre s'adapte au zoom. Un clic sur l'onglet la replie ou l'ouvre.
+function ajouterEchelle(carte) {
+  const echelle = L.control({ position: "bottomright" });
+  echelle.onAdd = () => {
+    const bloc = L.DomUtil.create("div", "echelle");
+    bloc.innerHTML = `<button aria-expanded="false">Échelle</button>
+      <div class="mesure"><div class="nombres"><span>0</span><span></span><span></span></div><div class="barre"></div></div>`;
+    L.DomEvent.disableClickPropagation(bloc);          // toucher l'échelle ne joue pas
+    const ouvrir = oui => { bloc.classList.toggle("ouverte", oui); bloc.firstChild.setAttribute("aria-expanded", oui); };
+    bloc.firstChild.addEventListener("click", () => ouvrir(!bloc.classList.contains("ouverte")));
+    ouvrir(!surTelephone());                           // repliée au départ sur téléphone
+
+    const [, milieu, bout] = bloc.querySelectorAll(".nombres span");
+    const mesurer = () => {
+      const y = carte.getSize().y / 2;
+      const metres = carte.distance(carte.containerPointToLatLng([0, y]), carte.containerPointToLatLng([ECHELLE_PX, y]));
+      if (!metres) return;                             // carte encore cachée
+      // le plus grand nombre rond qui tient : 1, 2, 3 ou 5, suivi de zéros
+      const zeros = 10 ** Math.floor(Math.log10(metres));
+      const rond = [5, 3, 2, 1].find(n => n * zeros <= metres) * zeros;
+      const unite = rond >= 1000 ? 1000 : 1;
+      milieu.textContent = (rond / 2 / unite).toLocaleString("fr-FR");
+      bout.textContent = (rond / unite).toLocaleString("fr-FR") + (unite === 1000 ? " km" : " m");
+      bloc.querySelector(".mesure").style.width = Math.round(ECHELLE_PX * rond / metres) + "px";
+    };
+    carte.on("moveend resize", mesurer);
+    mesurer();
+    return bloc;
+  };
+  echelle.addTo(carte);
 }
 
 // Vue de départ : la région choisie, sinon toute la France
@@ -385,15 +426,21 @@ function nouvelleManche() {
 
   afficherBoutonsIndices();
   majScores();
-  // avec un chrono, un panneau annonce la partie avant la première commune
-  if (config.chrono && manche === 1) {
-    preparerChrono();
-    annoncerPartie(config.nom, reglesDuMode(), lancerChrono, () => transition(() => montrerEcran("menu")));
+  // un panneau annonce la partie avant la première commune (sauf pour la commune du jour)
+  if (manche === 1 && !config.jour) {
+    $("blocChrono").hidden = !config.chrono;
+    if (config.chrono) preparerChrono();
+    annoncerPartie(MODES[config.mode] ? MODES[config.mode].nom : config.nom, reglesDuMode(), lancerChrono, () => transition(() => montrerEcran("menu")));
   } else lancerChrono();
 }
 
 function reglesDuMode() {
-  return config.regles || [pluriel(config.nbManches, "commune"), pluriel(config.clics, "essai") + " par commune", config.chrono + " secondes par commune"];
+  if (config.regles) return config.regles;
+  const regles = [pluriel(config.nbManches, "commune") + " " + texteChrono(config.chrono)];
+  if (config.mode === "regional") regles.unshift("Difficulté standard");
+  else regles.push(pluriel(config.clics, "essai") + " par commune");
+  if (config.region) regles.unshift("Région : " + config.region);
+  return regles;
 }
 
 // Le nom du mode ; pour le mode régional, une flèche mène au nom de la région

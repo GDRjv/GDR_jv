@@ -69,7 +69,7 @@
     <label class="choix"><input type="checkbox" id="a2"><i></i><span><b>Les bourgs et petites villes</b>Les agglomérations de moins de 30&nbsp;000 habitants</span></label>
 
     <h2 class="cartouche">Paramètres de la partie</h2>
-    <label class="choix"><input type="radio" name="mode" value="qcm" checked><i></i><span><b>Mode QCM</b>Quatre villes proposées</span></label>
+    <label class="choix"><input type="radio" name="mode" value="qcm" checked><i></i><span><b>Mode QCM</b>4 villes proposées</span></label>
     <label class="choix"><input type="radio" name="mode" value="classique"><i></i><span><b>Réponses ouvertes</b>Vous écrivez le nom</span></label>
     <label class="reglage"><b>Chrono</b>
       <select id="selectChrono">
@@ -106,7 +106,11 @@
         <option value="20">20 villes</option>
       </select>
     </label>
-    <p id="placesVilles" role="status"></p>
+    <div id="peuDeVilles" role="status" hidden>  <!-- moins de villes que le plus grand choix ci-dessus -->
+      <img src="images/giratoire.svg" alt="">
+      <b id="titrePeuDeVilles"></b>
+      <p id="textePeuDeVilles"></p>
+    </div>
     <button class="lancer urbain" id="btnLancerPerso"><img src="images/voiture.svg" alt=""><span>Lancer le devinage</span></button>
   </div>
 </section>
@@ -217,7 +221,7 @@
   <button class="bouton clic" id="btnQuitter">Quitter la partie</button>
 </dialog>
 
-<!-- décompte avant une partie avec chrono -->
+<!-- décompte avant une partie -->
 <dialog id="annonce" aria-labelledby="annonceTitre">
   <button class="bouton onglet clic" id="annonceSortie"><img src="images/icone-sortie.svg" alt="">Sortie</button>
   <div class="cadre">
@@ -226,6 +230,7 @@
       <h2 id="annonceTitre">Partie lancée dans <span id="annonceReste"></span></h2>
       <p class="total" id="annonceMode"></p>
       <p id="annonceRegles"></p>
+      <button class="bouton clic" id="annonceCommencer" autofocus>Commencer</button>
     </div>
   </div>
 </dialog>

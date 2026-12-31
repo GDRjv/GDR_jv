@@ -8,6 +8,7 @@ function montrerEcran(nom) {
   $("menu").hidden = nom !== "menu";
   $("jeu").hidden = nom !== "jeu";
   $("versModes").classList.toggle("ici", nom === "menu");
+  if (nom === "menu") $("regionMode").value = "";            // on peut rechoisir la même région
   document.body.classList.toggle("partie", nom === "jeu");   // sur téléphone, le jeu remplit l'écran
   ouvrirPanneau("");
   scrollTo(0, 0);
@@ -28,10 +29,9 @@ function versJour() {
 $("versModes").addEventListener("click", versModes);
 $("versJour").addEventListener("click", versJour);
 
-// ---------- départ : la commune du jour ----------
-lancerJour();
+// ---------- départ ----------
 // en venant de « Deviner la ville », on arrive sur le choix du mode (index.html#modes)
 if (location.hash === "#modes") {
   montrerEcran("menu");
   history.replaceState(null, "", location.pathname);
-}
+} else lancerJour();     // sinon, la commune du jour

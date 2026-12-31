@@ -17,7 +17,6 @@
   #btnMenuTelephone i { height: 3px; background: var(--encre); }
   #menuTelephone { position: fixed; z-index: 1300; top: 56px; left: 0; right: 0; max-height: calc(100% - 56px); overflow: auto; padding: 16px; display: grid; gap: 14px; background: var(--ciel); border-bottom: var(--trait) solid var(--encre); }
   #menuTelephone .plaque { font-family: inherit; }
-  #menuTelephone .cartouche { padding: 9px 16px; font-size: 18px; }
 
   /* ---------- CHOIX DU MODE ---------- */
   #menu { padding: 16px 12px 0; gap: 12px; }
@@ -39,8 +38,11 @@
   .regional img { width: 70%; }
   .regional b { padding: 8px 14px; font-size: 18px; line-height: 22px; border-right: 0; }
   .regional select { min-height: 48px; padding: 4px 48px 10px 14px; font-size: 18px; }
-  #perso .cartouche, #perso .large, #perso .lancer, #placesVilles { grid-column: 1; }
+  #perso .cartouche, #perso .large, #perso .lancer, #peuDeVilles { grid-column: 1; }
   .reglage.large { width: 100%; }
+  #peuDeVilles { padding: 12px 14px 14px; gap: 8px 12px; }
+  #peuDeVilles img { width: 72px; }
+  #peuDeVilles b { font-size: 18px; line-height: 23px; }
   .choix b { font-size: 16px; line-height: 20px; }
   footer { padding: 20px 12px; gap: 10px; }
   .cartouche { font-size: 18px; }
@@ -109,6 +111,8 @@
   #couches.ouvert { display: flex; }
   #couches span { display: inline; }
   #couches .couche { min-height: 44px; padding: 2px 12px; }
+  .leaflet-container .echelle { margin: 0 8px 6px 0; }
+  .echelle button { min-height: 36px; }
   /* un géo-repère arrive : un bandeau au bas de la carte */
   .repere.panneau { top: auto; bottom: 26px; left: 10px; right: 10px; width: auto; max-width: none; }
   #blocReperes { padding-top: 0; }
@@ -129,7 +133,7 @@
   .signe img { height: 84px; }
   #victoire { margin: 0; padding: 4px 10px; border-width: 6px; font-size: 20px; line-height: 22px; }
   #victoire b { margin: 0; font-size: 18px; line-height: 24px; }
-  #finManche #btnSuivant { order: 5; align-self: stretch; flex: none; min-height: 52px; margin: 0; border: var(--trait) solid var(--encre); border-radius: 0; font-size: 17px; }
+  #finManche #btnSuivant { order: 5; align-self: stretch; flex: none; min-height: 52px; margin: 0; border: var(--trait-fin) solid var(--encre); border-radius: 0; font-size: 17px; }
   #finDuJour { margin: 0; gap: 8px; }
   .partage p:empty { display: none; }
 
@@ -147,7 +151,7 @@
   #finVille { grid-template-columns: minmax(0, 1fr); gap: 8px; text-align: center; }
   #finVille .panonceau { margin-bottom: 4px; }
   #finVille p b { font-size: 18px; line-height: 24px; }
-  #blocReponse #btnSuivant { flex-direction: row; justify-content: center; gap: 12px; width: 100%; min-height: 54px; border: var(--trait) solid var(--encre); background-color: var(--blanc); font-size: 17px; }
+  #blocReponse #btnSuivant { flex-direction: row; justify-content: center; gap: 12px; width: 100%; min-height: 54px; border: var(--trait-fin) solid var(--encre); background-color: var(--blanc); font-size: 17px; }
   #blocReponse #btnSuivant > span { border: 0; padding: 0; background: none; }
   #blocReponse #btnSuivant img { width: 40px; height: 40px; }
   #millePoints { transform-origin: center; }

@@ -11,7 +11,7 @@ const ADRESSE_DU_JEU = "";          // à remplir à la mise en ligne, avec « /
 const ADRESSE_CONTACT = "";         // formulaire ou « mailto:... » ; vide = le lien n'apparaît pas
 const DUREE_TRANSITION_MS = 1500;   // passage des panneaux entre deux écrans ; 0 = sans animation
 const SECONDES_URGENTES = 5;        // le fond du chrono passe au rouge
-const SECONDES_ANNONCE = 2;         // décompte avant une partie avec chrono ; 0 = départ immédiat
+const SECONDES_ANNONCE = 5;         // décompte avant une partie ; 0 = départ immédiat
 
 // ----- La photo aérienne -----
 const PHOTO_ADRESSE = "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
@@ -21,6 +21,11 @@ const ZOOM_PARTOUT = 12;            // au-delà, l'IGN ne photographie plus le l
 // ---------- outils ----------
 const $ = id => document.getElementById(id);
 function pluriel(n, mot) { return n + " " + mot + (n > 1 ? "s" : ""); }
+// « de 4 minutes », « de 40 secondes » ou « sans chrono »
+function texteChrono(s) {
+  if (!s) return "sans chrono";
+  return "de " + (s % 60 ? pluriel(s, "seconde") : pluriel(s / 60, "minute"));
+}
 function formatPts(n) {
   return n.toLocaleString("fr-FR");
 }
@@ -163,8 +168,8 @@ for (const lien of document.querySelectorAll("[data-page]")) lien.addEventListen
   demander(() => allerVers(lien.href));
 });
 
-// ---------- annonce d'une partie avec chrono ----------
-// « Partie lancée dans 2... » ; le bouton « Sortie » (ou la touche Échap) annule.
+// ---------- annonce d'une partie ----------
+// « Partie lancée dans 5... » ; « Commencer » n'attend pas la fin, « Sortie » (ou la touche Échap) annule.
 function annoncerPartie(nom, regles, commencer, annuler) {
   if (!SECONDES_ANNONCE) { commencer(); return; }
   document.body.classList.add("annonce");      // le nom et la photo restent cachés pendant le décompte
@@ -189,6 +194,7 @@ function annoncerPartie(nom, regles, commencer, annuler) {
   };
 }
 $("annonceSortie").addEventListener("click", () => $("annonce").close("sortie"));
+$("annonceCommencer").addEventListener("click", () => $("annonce").close("partie"));
 
 // ---------- le pied de page ----------
 if (ADRESSE_CONTACT) { $("lienContact").href = ADRESSE_CONTACT; $("lienContact").hidden = false; }

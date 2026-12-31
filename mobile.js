@@ -39,21 +39,29 @@ function montrerCouches(oui) {
 if ($("btnCouches")) $("btnCouches").addEventListener("click", () => montrerCouches(!$("couches").classList.contains("ouvert")));
 
 // ---------- le menu en haut à droite ----------
-// Chaque ligne appuie, à votre place, sur le bouton de l'en-tête ou du pied de page.
+// Chaque ligne appuie, à votre place, sur le bouton de l'en-tête.
+const lignesMenu = [];
 {
   const [commune, ville] = document.querySelectorAll(".tete .agglo");
-  const lignes = [["La commune du jour", document.querySelector(".logo")], ["Retrouver la commune", commune], ["Deviner la ville", ville]];
-  for (const lien of document.querySelectorAll("footer .cartouche")) if (!lien.hidden) lignes.push([lien.textContent, lien]);
-  for (const [texte, original] of lignes) {
+  for (const [texte, original] of [["La commune du jour", document.querySelector(".logo")], ["Retrouver la commune", commune], ["Deviner la ville", ville]]) {
     const btn = document.createElement("button");
-    btn.className = original.classList.contains("cartouche") ? "cartouche" : "plaque";
-    btn.textContent = texte;
+    btn.className = "plaque";
     btn.addEventListener("click", () => { ouvrirPanneau(""); original.click(); });
     $("menuTelephone").appendChild(btn);
+    lignesMenu.push({ btn, texte, original });
+  }
+}
+// L'écran où l'on est n'est pas proposé ; pendant une partie, sa ligne devient « Changer de mode »
+function majMenu() {
+  const auxModes = !$("menu").hidden, jour = !auxModes && !!config.jour;
+  for (const { btn, texte, original } of lignesMenu) {
+    btn.hidden = (original.id === "versModes" && auxModes) || (original.id === "versJour" && jour);
+    btn.textContent = original.id === "versModes" && !auxModes && !jour ? "Changer de mode" : texte;
   }
 }
 $("btnMenuTelephone").addEventListener("click", () => {
   const ouvrir = $("menuTelephone").hidden;
+  majMenu();
   ouvrirPanneau("");
   $("menuTelephone").hidden = !ouvrir;
   $("btnMenuTelephone").setAttribute("aria-expanded", ouvrir);
